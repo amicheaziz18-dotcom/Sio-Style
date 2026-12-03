@@ -258,6 +258,18 @@
       gap: 8px;
     }
 
+    .day-switch-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .day-switch-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .day-btn {
       padding: 10px 8px;
       border-radius: 12px;
@@ -888,9 +900,10 @@
 
       <div id="tab-bookings">
         <p class="muted" style="margin-bottom: 10px;">
-          مواعيد غدوة وبعد غدوة (مهلة تأخير قصوى +10 دقائق):
+          مواعيد اليوم، غدوة، وبعد غدوة (مهلة تأخير قصوى +10 دقائق):
         </p>
-        <div class="day-switch" style="margin-bottom: 10px;">
+        <div class="day-switch-3" style="margin-bottom: 10px;">
+          <button id="adminDayBtn0" class="day-btn" type="button"></button>
           <button id="adminDayBtn1" class="day-btn active" type="button"></button>
           <button id="adminDayBtn2" class="day-btn" type="button"></button>
         </div>
@@ -1009,7 +1022,7 @@
       let isRegisterBusy = false;
       let isBookingBusy = false;
       let selectedClientDayOffset = 1; // 1 = غدوة, 2 = بعد غدوة
-      let selectedAdminDayOffset = 1;
+      let selectedAdminDayOffset = 0; // 0 = اليوم, 1 = غدوة, 2 = بعد غدوة
       let draftSlotSelection = null; // { dateKey, timeSlot }
 
       const appContainer = document.getElementById("appContainer");
@@ -1084,7 +1097,7 @@
       function getDayInfo(offsetDays) {
         const dateKey = getDateKeyByOffset(offsetDays);
         const d = new Date(dateKey + "T12:00:00");
-        const label = offsetDays === 1 ? "غدوة" : "بعد غدوة";
+        const label = offsetDays === 0 ? "اليوم" : (offsetDays === 1 ? "غدوة" : "بعد غدوة");
         const shortDate = d.toLocaleDateString("ar-TN", {
           weekday: "short",
           day: "2-digit",
@@ -1094,12 +1107,14 @@
       }
 
       function formatBookingDateLabel(dateKey) {
+        const d0 = getDateKeyByOffset(0);
         const d1 = getDateKeyByOffset(1);
         const d2 = getDateKeyByOffset(2);
         const d = new Date(dateKey + "T12:00:00");
         const shortDate = Number.isNaN(d.getTime())
           ? dateKey
           : d.toLocaleDateString("ar-TN", { day: "2-digit", month: "2-digit" });
+        if (dateKey === d0) return "اليوم (" + shortDate + ")";
         if (dateKey === d1) return "غدوة (" + shortDate + ")";
         if (dateKey === d2) return "بعد غدوة (" + shortDate + ")";
         return shortDate;
@@ -1109,8 +1124,19 @@
         return [getDateKeyByOffset(1), getDateKeyByOffset(2)];
       }
 
+      function getAdminVisibleDates() {
+        return [getDateKeyByOffset(0), getDateKeyByOffset(1), getDateKeyByOffset(2)];
+      }
+
       function getActiveBookableBookings(list) {
         const allowed = getAllowedBookableDates();
+        return (list || []).filter(function (b) {
+          return allowed.includes(b.dateKey);
+        });
+      }
+
+      function getAdminVisibleBookings(list) {
+        const allowed = getAdminVisibleDates();
         return (list || []).filter(function (b) {
           return allowed.includes(b.dateKey);
         });
@@ -1948,6 +1974,11 @@
         if (currentClientObj) cancelClientActiveBooking(currentClientObj);
       });
 
+      document.getElementById("adminDayBtn0").addEventListener("click", function () {
+        selectedAdminDayOffset = 0;
+        renderAdminLists();
+      });
+
       document.getElementById("adminDayBtn1").addEventListener("click", function () {
         selectedAdminDayOffset = 1;
         renderAdminLists();
@@ -2016,7 +2047,7 @@
           badgeEl.textContent = "(" + pendingCount + ")";
         }
 
-        const activeBookingsCount = getActiveBookableBookings(bookingsCache).filter(function (b) {
+        const activeBookingsCount = getAdminVisibleBookings(bookingsCache).filter(function (b) {
           return !b.blockedByAdmin;
         }).length;
         const bkBadgeEl = document.getElementById("bookingsCountBadge");
@@ -2149,15 +2180,22 @@
       }
 
       function renderAdminBookingsTab() {
+        const day0 = getDayInfo(0);
         const day1 = getDayInfo(1);
         const day2 = getDayInfo(2);
+        const adminDayBtn0 = document.getElementById("adminDayBtn0");
         const adminDayBtn1 = document.getElementById("adminDayBtn1");
         const adminDayBtn2 = document.getElementById("adminDayBtn2");
 
-        const activeList = getActiveBookableBookings(bookingsCache);
+        const activeList = getAdminVisibleBookings(bookingsCache);
+        const day0Count = activeList.filter(function (b) { return b.dateKey === day0.dateKey && !b.blockedByAdmin; }).length;
         const day1Count = activeList.filter(function (b) { return b.dateKey === day1.dateKey && !b.blockedByAdmin; }).length;
         const day2Count = activeList.filter(function (b) { return b.dateKey === day2.dateKey && !b.blockedByAdmin; }).length;
 
+        if (adminDayBtn0) {
+          adminDayBtn0.classList.toggle("active", selectedAdminDayOffset === 0);
+          adminDayBtn0.innerHTML = "<span>" + day0.label + " (" + day0Count + " حجز)</span><span class='slot-sub'>" + day0.shortDate + "</span>";
+        }
         if (adminDayBtn1) {
           adminDayBtn1.classList.toggle("active", selectedAdminDayOffset === 1);
           adminDayBtn1.innerHTML = "<span>" + day1.label + " (" + day1Count + " حجز)</span><span class='slot-sub'>" + day1.shortDate + "</span>";
