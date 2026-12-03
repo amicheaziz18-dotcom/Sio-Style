@@ -176,6 +176,17 @@
       text-align: center;
     }
 
+    .monday-banner {
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
     .stamps-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -818,6 +829,7 @@
           <span class="booking-title">📅 احجز موعدك (غدوة أو بعد غدوة)</span>
         </div>
         <p class="muted">أوقات العمل: 11:00 صباحاً → 21:00 ليلاً (راحة 16:00 - 17:00)</p>
+        <div id="clientMondayNotice" class="monday-banner hidden"></div>
 
         <div id="myActiveBookingBox" class="active-booking-card hidden">
           <div class="active-booking-top">
@@ -907,6 +919,7 @@
           <button id="adminDayBtn1" class="day-btn active" type="button"></button>
           <button id="adminDayBtn2" class="day-btn" type="button"></button>
         </div>
+        <div id="adminMondayNotice" class="monday-banner hidden" style="margin-bottom: 10px;"></div>
         <div id="adminSlotsList"></div>
       </div>
 
@@ -1000,6 +1013,7 @@
       const INACTIVE_DAYS = 21;
       const VIP_VISITS_THRESHOLD = 10;
       const GRACE_MINUTES = 10;
+      const MONDAY_SURCHARGE_TEXT = "+40% (14 د.ت)";
 
       // Working hours: 11:00 -> 20:30 regular, 21:40 VIP ONLY (rest 16:00 -> 17:00)
       const DAILY_TIME_SLOTS = [
@@ -1044,6 +1058,22 @@
         return VIP_ONLY_SLOTS.includes(String(timeSlot || ""));
       }
 
+      function isMondayDateKey(dateKey) {
+        if (!dateKey) return false;
+        const d = new Date(dateKey + "T12:00:00");
+        if (Number.isNaN(d.getTime())) return false;
+        return d.getDay() === 1;
+      }
+
+      function isTodayMonday() {
+        return new Date().getDay() === 1;
+      }
+
+      function getMondayPolicyText(dateKey) {
+        if (!isMondayDateKey(dateKey)) return "";
+        return "⚠️ الاثنين يوم راحة: حجامة الاثنين بـ " + MONDAY_SURCHARGE_TEXT + ".";
+      }
+
       function setAdminLayoutWide(enabled) {
         if (!appContainer) return;
         appContainer.classList.toggle("admin-wide", Boolean(enabled));
@@ -1079,9 +1109,10 @@
         return addMinutesToTimeSlot(timeSlot, GRACE_MINUTES);
       }
 
-      function getGracePolicyText(timeSlot) {
+      function getGracePolicyText(timeSlot, dateKey) {
         const cutoff = getCutoffTime(timeSlot);
-        return "تنبيه التأخير (+10 دق): عندك الحق في 10 دقائق تأخير كحد أقصى — مثال: وقتك " + timeSlot + " وآخر أجل للحضور " + cutoff + ".";
+        const monPart = isMondayDateKey(dateKey) ? " • الاثنين يوم راحة: " + MONDAY_SURCHARGE_TEXT : "";
+        return "تنبيه التأخير (+10 دق): عندك الحق في 10 دقائق تأخير كحد أقصى — مثال: وقتك " + timeSlot + " وآخر أجل للحضور " + cutoff + monPart + ".";
       }
 
       function getDateKeyByOffset(offsetDays) {
@@ -1435,7 +1466,8 @@
           const ok = await saveStoreToCloud(store.clients, store.requests, nextBookings);
           if (ok) {
             draftSlotSelection = null;
-            showToast("تم تأكيد موعدك " + formatBookingDateLabel(dateKey) + " الساعة " + timeSlot + " (آخر حضور " + getCutoffTime(timeSlot) + ") ✅");
+            const monNote = isMondayDateKey(dateKey) ? " • الاثنين راحة: " + MONDAY_SURCHARGE_TEXT : "";
+            showToast("تم تأكيد موعدك " + formatBookingDateLabel(dateKey) + " الساعة " + timeSlot + " (آخر حضور " + getCutoffTime(timeSlot) + ")" + monNote + " ✅");
             renderClientBookingSection(client);
           }
           return ok;
@@ -1723,11 +1755,13 @@
 
         if (dayBtn1) {
           dayBtn1.classList.toggle("active", selectedClientDayOffset === 1);
-          dayBtn1.innerHTML = "<span>" + day1.label + "</span><span class='slot-sub'>" + day1.shortDate + "</span>";
+          const mon1 = isMondayDateKey(day1.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          dayBtn1.innerHTML = "<span>" + day1.label + mon1 + "</span><span class='slot-sub'>" + day1.shortDate + "</span>";
         }
         if (dayBtn2) {
           dayBtn2.classList.toggle("active", selectedClientDayOffset === 2);
-          dayBtn2.innerHTML = "<span>" + day2.label + "</span><span class='slot-sub'>" + day2.shortDate + "</span>";
+          const mon2 = isMondayDateKey(day2.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          dayBtn2.innerHTML = "<span>" + day2.label + mon2 + "</span><span class='slot-sub'>" + day2.shortDate + "</span>";
         }
 
         const activeList = getActiveBookableBookings(bookingsCache);
@@ -1740,9 +1774,10 @@
         if (myBox && myText) {
           if (myBooking) {
             myBox.classList.remove("hidden");
-            myText.textContent = "✅ موعدك المؤكد: " + formatBookingDateLabel(myBooking.dateKey) + " — " + myBooking.timeSlot;
+            const bkMonText = isMondayDateKey(myBooking.dateKey) ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
+            myText.textContent = "✅ موعدك المؤكد: " + formatBookingDateLabel(myBooking.dateKey) + " — " + myBooking.timeSlot + bkMonText;
             if (myGrace) {
-              myGrace.textContent = getGracePolicyText(myBooking.timeSlot);
+              myGrace.textContent = getGracePolicyText(myBooking.timeSlot, myBooking.dateKey);
             }
           } else {
             myBox.classList.add("hidden");
@@ -1753,6 +1788,13 @@
         }
 
         const selectedDay = getDayInfo(selectedClientDayOffset);
+        const mondayNoticeEl = document.getElementById("clientMondayNotice");
+        if (mondayNoticeEl) {
+          const monText = getMondayPolicyText(selectedDay.dateKey);
+          mondayNoticeEl.textContent = monText;
+          mondayNoticeEl.classList.toggle("hidden", !monText);
+        }
+
         if (draftSlotSelection && draftSlotSelection.dateKey !== selectedDay.dateKey) {
           draftSlotSelection = null;
         }
@@ -1825,13 +1867,16 @@
 
         if (draftSummaryEl && draftGraceEl && confirmBtn) {
           if (draftSlotSelection) {
-            draftSummaryEl.textContent = "الاختيار الحالي: " + formatBookingDateLabel(draftSlotSelection.dateKey) + " — الساعة " + draftSlotSelection.timeSlot;
-            draftGraceEl.textContent = getGracePolicyText(draftSlotSelection.timeSlot);
+            const selMonNote = isMondayDateKey(draftSlotSelection.dateKey) ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
+            draftSummaryEl.textContent = "الاختيار الحالي: " + formatBookingDateLabel(draftSlotSelection.dateKey) + " — الساعة " + draftSlotSelection.timeSlot + selMonNote;
+            draftGraceEl.textContent = getGracePolicyText(draftSlotSelection.timeSlot, draftSlotSelection.dateKey);
             confirmBtn.disabled = isBookingBusy;
             confirmBtn.textContent = isBookingBusy ? "جاري تأكيد الموعد..." : "تأكيد الموعد (" + draftSlotSelection.timeSlot + ")";
           } else {
             draftSummaryEl.textContent = "اختار ساعة من الفوق ثم انزل على زر تأكيد الموعد اللوطة.";
-            draftGraceEl.textContent = "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
+            draftGraceEl.textContent = isMondayDateKey(selectedDay.dateKey)
+              ? getMondayPolicyText(selectedDay.dateKey) + " • أقصى تأخير 10 دق."
+              : "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
             confirmBtn.disabled = true;
             confirmBtn.textContent = "تأكيد الموعد";
           }
@@ -1876,8 +1921,17 @@
             reqBtn.textContent = "مبروك! اطلب الحجامة الثامنة المجانية (بلاش)";
           } else {
             reqBtn.className = "btn-gold btn-full";
-            reqBtn.textContent = "صيّي حجامة — اطلب نقطتك (+1)";
+            reqBtn.textContent = isTodayMonday()
+              ? "صيّي حجامة (الاثنين " + MONDAY_SURCHARGE_TEXT + ") — اطلب نقطتك (+1)"
+              : "صيّي حجامة — اطلب نقطتك (+1)";
           }
+        }
+
+        const reqStatusEl = document.getElementById("requestStatusText");
+        if (reqStatusEl && !reqStatusEl.textContent) {
+          reqStatusEl.textContent = isTodayMonday()
+            ? "تنبيه: الاثنين يوم راحة — الحجامة بـ " + MONDAY_SURCHARGE_TEXT + "."
+            : "";
         }
 
         const grid = document.getElementById("stampsGrid");
@@ -2031,9 +2085,10 @@
         const savedReq = await insertRequestDb(reqObj);
         if (!savedReq) return;
 
+        const monSuffix = !isFreeReq && isTodayMonday() ? " (الاثنين راحة: " + MONDAY_SURCHARGE_TEXT + ")" : "";
         document.getElementById("requestStatusText").textContent = isFreeReq
           ? "تم إرسال طلب الحجامة الثامنة المجانية لصفحة الحجّام! كي يدخل الحجّام يقبلهولك."
-          : "تم إرسال طلب النقطة (+1) لصفحة الحجّام! كي يدخل الحجّام يقبلهولك.";
+          : "تم إرسال طلب النقطة (+1) لصفحة الحجّام!" + monSuffix + " كي يدخل الحجّام يقبلهولك.";
         showToast(isFreeReq ? "وصل طلب الحجامة المجانية لصفحة الحجّام ✅" : "وصل طلب النقطة (+1) لصفحة الحجّام ✅");
         updateRequestBadge();
       });
@@ -2194,21 +2249,33 @@
 
         if (adminDayBtn0) {
           adminDayBtn0.classList.toggle("active", selectedAdminDayOffset === 0);
-          adminDayBtn0.innerHTML = "<span>" + day0.label + " (" + day0Count + " حجز)</span><span class='slot-sub'>" + day0.shortDate + "</span>";
+          const mon0 = isMondayDateKey(day0.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          adminDayBtn0.innerHTML = "<span>" + day0.label + " (" + day0Count + " حجز)" + mon0 + "</span><span class='slot-sub'>" + day0.shortDate + "</span>";
         }
         if (adminDayBtn1) {
           adminDayBtn1.classList.toggle("active", selectedAdminDayOffset === 1);
-          adminDayBtn1.innerHTML = "<span>" + day1.label + " (" + day1Count + " حجز)</span><span class='slot-sub'>" + day1.shortDate + "</span>";
+          const mon1 = isMondayDateKey(day1.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          adminDayBtn1.innerHTML = "<span>" + day1.label + " (" + day1Count + " حجز)" + mon1 + "</span><span class='slot-sub'>" + day1.shortDate + "</span>";
         }
         if (adminDayBtn2) {
           adminDayBtn2.classList.toggle("active", selectedAdminDayOffset === 2);
-          adminDayBtn2.innerHTML = "<span>" + day2.label + " (" + day2Count + " حجز)</span><span class='slot-sub'>" + day2.shortDate + "</span>";
+          const mon2 = isMondayDateKey(day2.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          adminDayBtn2.innerHTML = "<span>" + day2.label + " (" + day2Count + " حجز)" + mon2 + "</span><span class='slot-sub'>" + day2.shortDate + "</span>";
         }
 
         const selectedDay = getDayInfo(selectedAdminDayOffset);
+        const adminMondayNoticeEl = document.getElementById("adminMondayNotice");
+        if (adminMondayNoticeEl) {
+          const monNotice = getMondayPolicyText(selectedDay.dateKey);
+          adminMondayNoticeEl.textContent = monNotice;
+          adminMondayNoticeEl.classList.toggle("hidden", !monNotice);
+        }
+
         const container = document.getElementById("adminSlotsList");
         if (!container) return;
         container.innerHTML = "";
+
+        const isMon = isMondayDateKey(selectedDay.dateKey);
 
         DAILY_TIME_SLOTS.forEach(function (slot) {
           const cutoff = getCutoffTime(slot);
@@ -2238,6 +2305,13 @@
           timeTag.style.direction = "ltr";
           timeTag.textContent = "🕒 " + slot + " (max " + cutoff + ")";
           leftInfo.appendChild(timeTag);
+
+          if (isMon) {
+            const monTag = document.createElement("span");
+            monTag.className = "vip-badge";
+            monTag.textContent = MONDAY_SURCHARGE_TEXT;
+            leftInfo.appendChild(monTag);
+          }
 
           if (vipOnly) {
             const vipSlotTag = document.createElement("span");
@@ -2274,7 +2348,8 @@
 
           if (booking && !booking.blockedByAdmin && booking.clientPhone) {
             const waPhone = toWhatsAppPhone(booking.clientPhone);
-            const waMsg = "مرحبا " + booking.clientName + "، نذكّروك بموعدك في SIO & STYLE " + formatBookingDateLabel(booking.dateKey) + " الساعة " + slot + " (أقصى تأخير 10 دق — آخر حضور " + cutoff + ") ✂️👑";
+            const priceWa = isMon ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
+            const waMsg = "مرحبا " + booking.clientName + "، نذكّروك بموعدك في SIO & STYLE " + formatBookingDateLabel(booking.dateKey) + " الساعة " + slot + " (أقصى تأخير 10 دق — آخر حضور " + cutoff + ")" + priceWa + " ✂️👑";
             const waBtn = document.createElement("a");
             waBtn.className = "btn btn-sm";
             waBtn.target = "_blank";
@@ -2299,9 +2374,9 @@
           const meta = document.createElement("div");
           meta.className = "muted";
           if (booking && !booking.blockedByAdmin && booking.clientPhone) {
-            meta.textContent = "📞 " + booking.clientPhone + " • آخر حضور: " + cutoff + (linkedClient ? " • البطاقة: " + linkedClient.stamps + "/7" : "");
+            meta.textContent = "📞 " + booking.clientPhone + " • آخر حضور: " + cutoff + (isMon ? " • " + MONDAY_SURCHARGE_TEXT : "") + (linkedClient ? " • البطاقة: " + linkedClient.stamps + "/7" : "");
           } else {
-            meta.textContent = "مهلة تأخير قصوى: +10 دقائق (آخر حضور " + cutoff + ")";
+            meta.textContent = "مهلة تأخير قصوى: +10 دقائق (آخر حضور " + cutoff + ")" + (isMon ? " • " + MONDAY_SURCHARGE_TEXT : "");
           }
           box.appendChild(meta);
 
