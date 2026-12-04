@@ -187,6 +187,39 @@
       line-height: 1.5;
     }
 
+    .top-appointment-banner {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18) 0%, rgba(34, 197, 94, 0.14) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .top-appointment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-appointment-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .top-appointment-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e4e4e7;
+      line-height: 1.45;
+    }
+
     .stamps-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -808,6 +841,14 @@
       </div>
       <p id="clientPhoneDisplay" class="muted"></p>
 
+      <div id="topPersonalAppointmentBox" class="top-appointment-banner hidden">
+        <div class="top-appointment-header">
+          <span id="topPersonalAppointmentTitle" class="top-appointment-title"></span>
+          <span id="topPersonalAppointmentBadge" class="vip-badge">موعدك</span>
+        </div>
+        <div id="topPersonalAppointmentSub" class="top-appointment-sub"></div>
+      </div>
+
       <div id="freeCutBanner" class="banner-free hidden">
         مبروك! كملت 7 حجامات — الحجامة الثامنة متاعك مجانية توة 🎉
       </div>
@@ -1058,10 +1099,27 @@
         return VIP_ONLY_SLOTS.includes(String(timeSlot || ""));
       }
 
+      function formatLocalYmd(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const day = String(dateObj.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function parseDateKeyToLocalDate(dateKey) {
+        if (!dateKey) return null;
+        const parts = String(dateKey).trim().split("-");
+        if (parts.length !== 3) return null;
+        const y = Number(parts[0]);
+        const m = Number(parts[1]);
+        const d = Number(parts[2]);
+        if (!y || !m || !d) return null;
+        return new Date(y, m - 1, d);
+      }
+
       function isMondayDateKey(dateKey) {
-        if (!dateKey) return false;
-        const d = new Date(dateKey + "T12:00:00");
-        if (Number.isNaN(d.getTime())) return false;
+        const d = parseDateKeyToLocalDate(dateKey);
+        if (!d || Number.isNaN(d.getTime())) return false;
         return d.getDay() === 1;
       }
 
@@ -1069,9 +1127,19 @@
         return new Date().getDay() === 1;
       }
 
-      function getMondayPolicyText(dateKey) {
+      // Monday rule appears ONLY when dateKey is Monday, paired with the 10-minute grace warning
+      function getMondayPairedWithGraceText(dateKey, timeSlot) {
         if (!isMondayDateKey(dateKey)) return "";
-        return "⚠️ الاثنين يوم راحة: حجامة الاثنين بـ " + MONDAY_SURCHARGE_TEXT + ".";
+        const slotPart = timeSlot ? " (موعدك " + timeSlot + " — آخر حضور " + getCutoffTime(timeSlot) + ")" : "";
+        return "⚠️ الاثنين يوم راحة: حجامة الاثنين بـ " + MONDAY_SURCHARGE_TEXT + " — وأقصى تأخير مسموح 10 دقائق" + slotPart + ".";
+      }
+
+      function getGracePolicyText(timeSlot, dateKey) {
+        const cutoff = getCutoffTime(timeSlot);
+        if (isMondayDateKey(dateKey)) {
+          return "⚠️ الاثنين يوم راحة: حجامة الاثنين بـ " + MONDAY_SURCHARGE_TEXT + " — وأقصى تأخير مسموح 10 دقائق (وقتك " + timeSlot + " وآخر حضور " + cutoff + ").";
+        }
+        return "تنبيه التأخير (+10 دق): عندك الحق في 10 دقائق تأخير كحد أقصى — مثال: وقتك " + timeSlot + " وآخر أجل للحضور " + cutoff + ".";
       }
 
       function setAdminLayoutWide(enabled) {
@@ -1109,25 +1177,15 @@
         return addMinutesToTimeSlot(timeSlot, GRACE_MINUTES);
       }
 
-      function getGracePolicyText(timeSlot, dateKey) {
-        const cutoff = getCutoffTime(timeSlot);
-        const monPart = isMondayDateKey(dateKey) ? " • الاثنين يوم راحة: " + MONDAY_SURCHARGE_TEXT : "";
-        return "تنبيه التأخير (+10 دق): عندك الحق في 10 دقائق تأخير كحد أقصى — مثال: وقتك " + timeSlot + " وآخر أجل للحضور " + cutoff + monPart + ".";
-      }
-
       function getDateKeyByOffset(offsetDays) {
-        const d = new Date();
-        d.setHours(12, 0, 0, 0);
-        d.setDate(d.getDate() + offsetDays);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return y + "-" + m + "-" + day;
+        const now = new Date();
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + Number(offsetDays || 0));
+        return formatLocalYmd(target);
       }
 
       function getDayInfo(offsetDays) {
         const dateKey = getDateKeyByOffset(offsetDays);
-        const d = new Date(dateKey + "T12:00:00");
+        const d = parseDateKeyToLocalDate(dateKey) || new Date();
         const label = offsetDays === 0 ? "اليوم" : (offsetDays === 1 ? "غدوة" : "بعد غدوة");
         const shortDate = d.toLocaleDateString("ar-TN", {
           weekday: "short",
@@ -1141,8 +1199,8 @@
         const d0 = getDateKeyByOffset(0);
         const d1 = getDateKeyByOffset(1);
         const d2 = getDateKeyByOffset(2);
-        const d = new Date(dateKey + "T12:00:00");
-        const shortDate = Number.isNaN(d.getTime())
+        const d = parseDateKeyToLocalDate(dateKey);
+        const shortDate = (!d || Number.isNaN(d.getTime()))
           ? dateKey
           : d.toLocaleDateString("ar-TN", { day: "2-digit", month: "2-digit" });
         if (dateKey === d0) return "اليوم (" + shortDate + ")";
@@ -1744,8 +1802,60 @@
         }
       }
 
+      function renderTopPersonalAppointment(client) {
+        const topBox = document.getElementById("topPersonalAppointmentBox");
+        const topTitle = document.getElementById("topPersonalAppointmentTitle");
+        const topBadge = document.getElementById("topPersonalAppointmentBadge");
+        const topSub = document.getElementById("topPersonalAppointmentSub");
+        if (!topBox || !topTitle || !topBadge || !topSub || !client) return;
+
+        const todayKey = getDateKeyByOffset(0);
+        const d1Key = getDateKeyByOffset(1);
+        const d2Key = getDateKeyByOffset(2);
+
+        const myPersonalBookings = (bookingsCache || []).filter(function (b) {
+          return !b.blockedByAdmin &&
+            b.clientId === client.id &&
+            (b.dateKey === todayKey || b.dateKey === d1Key || b.dateKey === d2Key);
+        }).sort(function (a, b) {
+          return (a.dateKey + "" + a.timeSlot).localeCompare(b.dateKey + "" + b.timeSlot);
+        });
+
+        const todayBooking = myPersonalBookings.find(function (b) { return b.dateKey === todayKey; });
+        const primaryBooking = todayBooking || myPersonalBookings[0];
+
+        if (!primaryBooking) {
+          topBox.classList.add("hidden");
+          return;
+        }
+
+        const isToday = primaryBooking.dateKey === todayKey;
+        const cutoff = getCutoffTime(primaryBooking.timeSlot);
+        const isMonBooking = isMondayDateKey(primaryBooking.dateKey);
+        const monPart = isMonBooking ? " • " + MONDAY_SURCHARGE_TEXT : "";
+
+        topBox.classList.remove("hidden");
+        topBadge.textContent = isToday ? "اليوم ✂️" : formatBookingDateLabel(primaryBooking.dateKey);
+        topTitle.textContent = isToday
+          ? "📅 موعدك اليوم: الساعة " + primaryBooking.timeSlot + monPart
+          : "📅 موعدك القادم: " + formatBookingDateLabel(primaryBooking.dateKey) + " — " + primaryBooking.timeSlot + monPart;
+
+        let subText = isMonBooking
+          ? "الاثنين يوم راحة (" + MONDAY_SURCHARGE_TEXT + ") — وأقصى تأخير مسموح 10 دقائق (آخر حضور " + cutoff + ")"
+          : "آخر أجل للحضور (+10 دق): " + cutoff;
+        if (todayBooking && myPersonalBookings.length > 1) {
+          const nextBk = myPersonalBookings.find(function (b) { return b.id !== todayBooking.id; });
+          if (nextBk) {
+            subText += " • وعندك موعد آخر: " + formatBookingDateLabel(nextBk.dateKey) + " (" + nextBk.timeSlot + ")";
+          }
+        }
+        topSub.textContent = subText;
+      }
+
       function renderClientBookingSection(client) {
         if (!client) return;
+
+        renderTopPersonalAppointment(client);
 
         const vip = isVipClient(client);
         const day1 = getDayInfo(1);
@@ -1790,7 +1900,7 @@
         const selectedDay = getDayInfo(selectedClientDayOffset);
         const mondayNoticeEl = document.getElementById("clientMondayNotice");
         if (mondayNoticeEl) {
-          const monText = getMondayPolicyText(selectedDay.dateKey);
+          const monText = getMondayPairedWithGraceText(selectedDay.dateKey);
           mondayNoticeEl.textContent = monText;
           mondayNoticeEl.classList.toggle("hidden", !monText);
         }
@@ -1875,7 +1985,7 @@
           } else {
             draftSummaryEl.textContent = "اختار ساعة من الفوق ثم انزل على زر تأكيد الموعد اللوطة.";
             draftGraceEl.textContent = isMondayDateKey(selectedDay.dateKey)
-              ? getMondayPolicyText(selectedDay.dateKey) + " • أقصى تأخير 10 دق."
+              ? getMondayPairedWithGraceText(selectedDay.dateKey)
               : "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
             confirmBtn.disabled = true;
             confirmBtn.textContent = "تأكيد الموعد";
@@ -1930,7 +2040,7 @@
         const reqStatusEl = document.getElementById("requestStatusText");
         if (reqStatusEl && !reqStatusEl.textContent) {
           reqStatusEl.textContent = isTodayMonday()
-            ? "تنبيه: الاثنين يوم راحة — الحجامة بـ " + MONDAY_SURCHARGE_TEXT + "."
+            ? "⚠️ الاثنين يوم راحة: حجامة الاثنين بـ " + MONDAY_SURCHARGE_TEXT + " — وأقصى تأخير مسموح 10 دقائق."
             : "";
         }
 
@@ -2085,7 +2195,7 @@
         const savedReq = await insertRequestDb(reqObj);
         if (!savedReq) return;
 
-        const monSuffix = !isFreeReq && isTodayMonday() ? " (الاثنين راحة: " + MONDAY_SURCHARGE_TEXT + ")" : "";
+        const monSuffix = !isFreeReq && isTodayMonday() ? " (الاثنين راحة: " + MONDAY_SURCHARGE_TEXT + " — وأقصى تأخير 10 دق)" : "";
         document.getElementById("requestStatusText").textContent = isFreeReq
           ? "تم إرسال طلب الحجامة الثامنة المجانية لصفحة الحجّام! كي يدخل الحجّام يقبلهولك."
           : "تم إرسال طلب النقطة (+1) لصفحة الحجّام!" + monSuffix + " كي يدخل الحجّام يقبلهولك.";
@@ -2266,7 +2376,7 @@
         const selectedDay = getDayInfo(selectedAdminDayOffset);
         const adminMondayNoticeEl = document.getElementById("adminMondayNotice");
         if (adminMondayNoticeEl) {
-          const monNotice = getMondayPolicyText(selectedDay.dateKey);
+          const monNotice = getMondayPairedWithGraceText(selectedDay.dateKey);
           adminMondayNoticeEl.textContent = monNotice;
           adminMondayNoticeEl.classList.toggle("hidden", !monNotice);
         }
@@ -2768,6 +2878,28 @@
       });
 
       document.getElementById("searchInput").addEventListener("input", renderAdminLists);
+
+      window.addEventListener("focus", async function () {
+        await loadStoreFromCloud(true);
+        updateRequestBadge();
+        if (currentClientObj && adminSection.classList.contains("hidden")) {
+          renderClientBookingSection(currentClientObj);
+        } else if (!adminSection.classList.contains("hidden")) {
+          renderAdminLists();
+        }
+      });
+
+      document.addEventListener("visibilitychange", async function () {
+        if (document.visibilityState === "visible") {
+          await loadStoreFromCloud(true);
+          updateRequestBadge();
+          if (currentClientObj && adminSection.classList.contains("hidden")) {
+            renderClientBookingSection(currentClientObj);
+          } else if (!adminSection.classList.contains("hidden")) {
+            renderAdminLists();
+          }
+        }
+      });
 
       (async function initApp() {
         await loadStoreFromCloud(true);
