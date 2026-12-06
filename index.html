@@ -296,26 +296,20 @@
       color: #facc15;
     }
 
-    .day-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
     .day-switch-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 390px) {
       .day-switch-3 {
         grid-template-columns: 1fr;
       }
     }
 
     .day-btn {
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 12px;
       background: #141418;
       border: 1px solid #27272f;
@@ -326,6 +320,7 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
+      text-align: center;
     }
 
     .day-btn.active {
@@ -375,6 +370,15 @@
       text-decoration: line-through;
       cursor: not-allowed;
       opacity: 0.7;
+    }
+
+    .slot-btn.passed {
+      background: #101014;
+      border-color: #23232a;
+      color: #52525b;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      opacity: 0.55;
     }
 
     .slot-btn.vip-locked {
@@ -867,9 +871,9 @@
 
       <div class="booking-box">
         <div class="booking-header">
-          <span class="booking-title">📅 احجز موعدك (غدوة أو بعد غدوة)</span>
+          <span class="booking-title">📅 احجز موعدك (اليوم، غدوة، أو بعد غدوة)</span>
         </div>
-        <p class="muted">أوقات العمل: 11:00 صباحاً → 21:00 ليلاً (راحة 16:00 - 17:00)</p>
+        <p class="muted">أوقات العمل: 11:00 صباحاً → 21:00 ليلاً (راحة 16:00 - 17:00) • حجز اليوم لازم يكون بعد ساعة على الأقل</p>
         <div id="clientMondayNotice" class="monday-banner hidden"></div>
 
         <div id="myActiveBookingBox" class="active-booking-card hidden">
@@ -880,8 +884,9 @@
           <div id="myActiveBookingGrace" class="active-booking-grace"></div>
         </div>
 
-        <div class="day-switch">
-          <button id="dayBtn1" class="day-btn active" type="button"></button>
+        <div class="day-switch-3">
+          <button id="dayBtn0" class="day-btn active" type="button"></button>
+          <button id="dayBtn1" class="day-btn" type="button"></button>
           <button id="dayBtn2" class="day-btn" type="button"></button>
         </div>
 
@@ -956,8 +961,8 @@
           مواعيد اليوم، غدوة، وبعد غدوة (مهلة تأخير قصوى +10 دقائق):
         </p>
         <div class="day-switch-3" style="margin-bottom: 10px;">
-          <button id="adminDayBtn0" class="day-btn" type="button"></button>
-          <button id="adminDayBtn1" class="day-btn active" type="button"></button>
+          <button id="adminDayBtn0" class="day-btn active" type="button"></button>
+          <button id="adminDayBtn1" class="day-btn" type="button"></button>
           <button id="adminDayBtn2" class="day-btn" type="button"></button>
         </div>
         <div id="adminMondayNotice" class="monday-banner hidden" style="margin-bottom: 10px;"></div>
@@ -1054,6 +1059,7 @@
       const INACTIVE_DAYS = 21;
       const VIP_VISITS_THRESHOLD = 10;
       const GRACE_MINUTES = 10;
+      const TODAY_MIN_LEAD_MINUTES = 60;
       const MONDAY_SURCHARGE_TEXT = "+40% (14 د.ت)";
 
       // Working hours: 11:00 -> 20:30 regular, 21:40 VIP ONLY (rest 16:00 -> 17:00)
@@ -1076,7 +1082,7 @@
       let currentClientObj = null;
       let isRegisterBusy = false;
       let isBookingBusy = false;
-      let selectedClientDayOffset = 1; // 1 = غدوة, 2 = بعد غدوة
+      let selectedClientDayOffset = 0; // 0 = اليوم, 1 = غدوة, 2 = بعد غدوة
       let selectedAdminDayOffset = 0; // 0 = اليوم, 1 = غدوة, 2 = بعد غدوة
       let draftSlotSelection = null; // { dateKey, timeSlot }
 
@@ -1125,6 +1131,21 @@
 
       function isTodayMonday() {
         return new Date().getDay() === 1;
+      }
+
+      // Today's slot must be at least 1 hour (60 min) in the future (e.g. at 12:30, 13:10 is < 60 min away so unavailable)
+      function isSlotTooSoonOrPassedForDate(dateKey, timeSlot) {
+        if (dateKey !== getDateKeyByOffset(0)) return false;
+        const parts = String(timeSlot || "").split(":");
+        if (parts.length !== 2) return false;
+        const slotH = Number(parts[0]);
+        const slotM = Number(parts[1]);
+        if (Number.isNaN(slotH) || Number.isNaN(slotM)) return false;
+
+        const now = new Date();
+        const nowTotalMinutes = now.getHours() * 60 + now.getMinutes();
+        const slotTotalMinutes = slotH * 60 + slotM;
+        return (slotTotalMinutes - nowTotalMinutes) < TODAY_MIN_LEAD_MINUTES;
       }
 
       // Monday rule appears ONLY when dateKey is Monday, paired with the 10-minute grace warning
@@ -1210,7 +1231,7 @@
       }
 
       function getAllowedBookableDates() {
-        return [getDateKeyByOffset(1), getDateKeyByOffset(2)];
+        return [getDateKeyByOffset(0), getDateKeyByOffset(1), getDateKeyByOffset(2)];
       }
 
       function getAdminVisibleDates() {
@@ -1483,6 +1504,12 @@
         const allowedDates = getAllowedBookableDates();
         if (!allowedDates.includes(dateKey) || !DAILY_TIME_SLOTS.includes(timeSlot)) {
           showToast("الموعد هذا غير متاح!");
+          return false;
+        }
+        if (isSlotTooSoonOrPassedForDate(dateKey, timeSlot)) {
+          showToast("حجز اليوم لازم يكون بعد ساعة على الأقل من الوقت الحالي ⏳");
+          draftSlotSelection = null;
+          renderClientBookingSection(client);
           return false;
         }
         if (isVipOnlySlot(timeSlot) && !isVipClient(client)) {
@@ -1858,11 +1885,18 @@
         renderTopPersonalAppointment(client);
 
         const vip = isVipClient(client);
+        const day0 = getDayInfo(0);
         const day1 = getDayInfo(1);
         const day2 = getDayInfo(2);
+        const dayBtn0 = document.getElementById("dayBtn0");
         const dayBtn1 = document.getElementById("dayBtn1");
         const dayBtn2 = document.getElementById("dayBtn2");
 
+        if (dayBtn0) {
+          dayBtn0.classList.toggle("active", selectedClientDayOffset === 0);
+          const mon0 = isMondayDateKey(day0.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          dayBtn0.innerHTML = "<span>" + day0.label + mon0 + "</span><span class='slot-sub'>" + day0.shortDate + "</span>";
+        }
         if (dayBtn1) {
           dayBtn1.classList.toggle("active", selectedClientDayOffset === 1);
           const mon1 = isMondayDateKey(day1.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
@@ -1922,7 +1956,8 @@
 
           const isMine = booking && booking.clientId === client.id;
           const isTaken = Boolean(booking) && !isMine;
-          const isDraftSelected = !isTaken && !isMine && !vipLocked && draftSlotSelection &&
+          const isTooSoonOrPassed = !isMine && !isTaken && isSlotTooSoonOrPassedForDate(selectedDay.dateKey, slot);
+          const isDraftSelected = !isTaken && !isMine && !isTooSoonOrPassed && !vipLocked && draftSlotSelection &&
             draftSlotSelection.dateKey === selectedDay.dateKey &&
             draftSlotSelection.timeSlot === slot;
 
@@ -1931,20 +1966,22 @@
           btn.className = "slot-btn" +
             (isMine ? " mine" :
               (isTaken ? " booked" :
-                (vipLocked ? " vip-locked" :
-                  (isDraftSelected ? " selected" : (vipOnly ? " vip-slot" : "")))));
-          btn.disabled = isTaken || isMine || vipLocked || isBookingBusy;
+                (isTooSoonOrPassed ? " passed" :
+                  (vipLocked ? " vip-locked" :
+                    (isDraftSelected ? " selected" : (vipOnly ? " vip-slot" : ""))))));
+          btn.disabled = isTaken || isMine || isTooSoonOrPassed || vipLocked || isBookingBusy;
 
           let subText = "متاح";
           if (isMine) subText = "موعدك ✅";
           else if (isTaken) subText = "محجوز 🔒";
+          else if (isTooSoonOrPassed) subText = "أقل من ساعة ⏳";
           else if (vipLocked) subText = "VIP فقط 👑";
           else if (isDraftSelected) subText = "مختار";
           else if (vipOnly) subText = "VIP 👑";
 
           btn.innerHTML = "<span>" + slot + "</span><span class='slot-sub'>" + subText + "</span>";
 
-          if (!isTaken && !isMine && !vipLocked) {
+          if (!isTaken && !isMine && !isTooSoonOrPassed && !vipLocked) {
             btn.addEventListener("click", function () {
               if (draftSlotSelection &&
                 draftSlotSelection.dateKey === selectedDay.dateKey &&
@@ -1966,6 +2003,7 @@
 
         const validDraft = draftSlotSelection &&
           draftSlotSelection.dateKey === selectedDay.dateKey &&
+          !isSlotTooSoonOrPassedForDate(draftSlotSelection.dateKey, draftSlotSelection.timeSlot) &&
           !(isVipOnlySlot(draftSlotSelection.timeSlot) && !vip) &&
           !activeList.some(function (b) {
             return b.dateKey === draftSlotSelection.dateKey && b.timeSlot === draftSlotSelection.timeSlot;
@@ -1984,9 +2022,13 @@
             confirmBtn.textContent = isBookingBusy ? "جاري تأكيد الموعد..." : "تأكيد الموعد (" + draftSlotSelection.timeSlot + ")";
           } else {
             draftSummaryEl.textContent = "اختار ساعة من الفوق ثم انزل على زر تأكيد الموعد اللوطة.";
-            draftGraceEl.textContent = isMondayDateKey(selectedDay.dateKey)
-              ? getMondayPairedWithGraceText(selectedDay.dateKey)
-              : "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
+            if (isMondayDateKey(selectedDay.dateKey)) {
+              draftGraceEl.textContent = getMondayPairedWithGraceText(selectedDay.dateKey);
+            } else if (selectedDay.offset === 0) {
+              draftGraceEl.textContent = "ملاحظة: حجز اليوم لازم يكون بعد ساعة على الأقل من الوقت الحالي، ومع +10 دقائق تأخير كحد أقصى.";
+            } else {
+              draftGraceEl.textContent = "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
+            }
             confirmBtn.disabled = true;
             confirmBtn.textContent = "تأكيد الموعد";
           }
@@ -2116,6 +2158,12 @@
           }
         }
       };
+
+      document.getElementById("dayBtn0").addEventListener("click", function () {
+        selectedClientDayOffset = 0;
+        draftSlotSelection = null;
+        if (currentClientObj) renderClientBookingSection(currentClientObj);
+      });
 
       document.getElementById("dayBtn1").addEventListener("click", function () {
         selectedClientDayOffset = 1;
@@ -2390,6 +2438,7 @@
         DAILY_TIME_SLOTS.forEach(function (slot) {
           const cutoff = getCutoffTime(slot);
           const vipOnly = isVipOnlySlot(slot);
+          const isTooSoonOrPassed = isSlotTooSoonOrPassedForDate(selectedDay.dateKey, slot);
           const booking = activeList.find(function (b) {
             return b.dateKey === selectedDay.dateKey && b.timeSlot === slot;
           });
@@ -2432,8 +2481,8 @@
 
           const titleEl = document.createElement("strong");
           if (!booking) {
-            titleEl.textContent = "متاح للحجز";
-            titleEl.style.color = "#a1a1aa";
+            titleEl.textContent = isTooSoonOrPassed ? "⏳ أقل من ساعة / فات الوقت" : "متاح للحجز";
+            titleEl.style.color = isTooSoonOrPassed ? "#71717a" : "#a1a1aa";
           } else if (booking.blockedByAdmin) {
             titleEl.textContent = "🔒 مسكّر من الحجّام";
             titleEl.style.color = "#fca5a5";
@@ -2878,6 +2927,13 @@
       });
 
       document.getElementById("searchInput").addEventListener("input", renderAdminLists);
+
+      // Refresh today's 1-hour lead filter every 30s
+      setInterval(function () {
+        if (currentClientObj && adminSection.classList.contains("hidden") && selectedClientDayOffset === 0) {
+          renderClientBookingSection(currentClientObj);
+        }
+      }, 30000);
 
       window.addEventListener("focus", async function () {
         await loadStoreFromCloud(true);
