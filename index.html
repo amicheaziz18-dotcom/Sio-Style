@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>SIO &amp; STYLE — بطاقة الحريف</title>
   <meta name="theme-color" content="#facc15" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SIO & STYLE" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2309090b'/%3E%3Ctext x='96' y='118' font-size='88' text-anchor='middle' fill='%23facc15'%3E%E2%9C%82%3C/text%3E%3C/svg%3E"
+  />
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <style>
     * {
@@ -600,6 +609,17 @@
       text-align: center;
     }
 
+    .install-help-box {
+      background: #0d0d10;
+      border: 1px dashed rgba(250, 204, 21, 0.35);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #d4d4d8;
+      line-height: 1.55;
+    }
+
     input {
       width: 100%;
       padding: 12px 13px;
@@ -833,6 +853,9 @@
       <input id="regName" type="text" placeholder="الاسم واللقب (مثال: عزيز عميش)" />
       <input id="regPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
       <button id="submitRegBtn" class="btn-gold btn-full" type="button" onclick="handleRegisterClick()">إنشاء بطاقتي</button>
+      <div class="install-help-box">
+        <strong>📲 تثبيت التطبيق على الهاتف:</strong> أندرويد (⋮ &larr; إضافة إلى الشاشة الرئيسية) • آيفون سفاري (مشاركة &uarr; &larr; إضافة إلى الصفحة الرئيسية).
+      </div>
     </section>
 
     <section id="clientCardSection" class="card hidden">
@@ -873,7 +896,7 @@
         <div class="booking-header">
           <span class="booking-title">📅 احجز موعدك (اليوم، غدوة، أو بعد غدوة)</span>
         </div>
-        <p class="muted">أوقات العمل: 11:00 صباحاً → 21:00 ليلاً (راحة 16:00 - 17:00) • حجز اليوم لازم يكون بعد ساعة على الأقل</p>
+        <p class="muted">أوقات العمل: 11:00 صباحاً → 21:00 ليلاً (راحة 16:00 - 17:00)</p>
         <div id="clientMondayNotice" class="monday-banner hidden"></div>
 
         <div id="myActiveBookingBox" class="active-booking-card hidden">
@@ -1133,8 +1156,8 @@
         return new Date().getDay() === 1;
       }
 
-      // Today's slot must be at least 1 hour (60 min) in the future (e.g. at 12:30, 13:10 is < 60 min away so unavailable)
-      function isSlotTooSoonOrPassedForDate(dateKey, timeSlot) {
+      // Today's slot must be at least 1 hour (60 min) in the future; label shown is "الموعد تعدّى"
+      function isSlotUnavailableToday(dateKey, timeSlot) {
         if (dateKey !== getDateKeyByOffset(0)) return false;
         const parts = String(timeSlot || "").split(":");
         if (parts.length !== 2) return false;
@@ -1506,8 +1529,8 @@
           showToast("الموعد هذا غير متاح!");
           return false;
         }
-        if (isSlotTooSoonOrPassedForDate(dateKey, timeSlot)) {
-          showToast("حجز اليوم لازم يكون بعد ساعة على الأقل من الوقت الحالي ⏳");
+        if (isSlotUnavailableToday(dateKey, timeSlot)) {
+          showToast("الموعد تعدّى، اختار وقت آخر");
           draftSlotSelection = null;
           renderClientBookingSection(client);
           return false;
@@ -1956,8 +1979,8 @@
 
           const isMine = booking && booking.clientId === client.id;
           const isTaken = Boolean(booking) && !isMine;
-          const isTooSoonOrPassed = !isMine && !isTaken && isSlotTooSoonOrPassedForDate(selectedDay.dateKey, slot);
-          const isDraftSelected = !isTaken && !isMine && !isTooSoonOrPassed && !vipLocked && draftSlotSelection &&
+          const isPassedOrTooSoon = !isMine && !isTaken && isSlotUnavailableToday(selectedDay.dateKey, slot);
+          const isDraftSelected = !isTaken && !isMine && !isPassedOrTooSoon && !vipLocked && draftSlotSelection &&
             draftSlotSelection.dateKey === selectedDay.dateKey &&
             draftSlotSelection.timeSlot === slot;
 
@@ -1966,22 +1989,22 @@
           btn.className = "slot-btn" +
             (isMine ? " mine" :
               (isTaken ? " booked" :
-                (isTooSoonOrPassed ? " passed" :
+                (isPassedOrTooSoon ? " passed" :
                   (vipLocked ? " vip-locked" :
                     (isDraftSelected ? " selected" : (vipOnly ? " vip-slot" : ""))))));
-          btn.disabled = isTaken || isMine || isTooSoonOrPassed || vipLocked || isBookingBusy;
+          btn.disabled = isTaken || isMine || isPassedOrTooSoon || vipLocked || isBookingBusy;
 
           let subText = "متاح";
           if (isMine) subText = "موعدك ✅";
           else if (isTaken) subText = "محجوز 🔒";
-          else if (isTooSoonOrPassed) subText = "أقل من ساعة ⏳";
+          else if (isPassedOrTooSoon) subText = "الموعد تعدّى";
           else if (vipLocked) subText = "VIP فقط 👑";
           else if (isDraftSelected) subText = "مختار";
           else if (vipOnly) subText = "VIP 👑";
 
           btn.innerHTML = "<span>" + slot + "</span><span class='slot-sub'>" + subText + "</span>";
 
-          if (!isTaken && !isMine && !isTooSoonOrPassed && !vipLocked) {
+          if (!isTaken && !isMine && !isPassedOrTooSoon && !vipLocked) {
             btn.addEventListener("click", function () {
               if (draftSlotSelection &&
                 draftSlotSelection.dateKey === selectedDay.dateKey &&
@@ -2003,7 +2026,7 @@
 
         const validDraft = draftSlotSelection &&
           draftSlotSelection.dateKey === selectedDay.dateKey &&
-          !isSlotTooSoonOrPassedForDate(draftSlotSelection.dateKey, draftSlotSelection.timeSlot) &&
+          !isSlotUnavailableToday(draftSlotSelection.dateKey, draftSlotSelection.timeSlot) &&
           !(isVipOnlySlot(draftSlotSelection.timeSlot) && !vip) &&
           !activeList.some(function (b) {
             return b.dateKey === draftSlotSelection.dateKey && b.timeSlot === draftSlotSelection.timeSlot;
@@ -2022,13 +2045,9 @@
             confirmBtn.textContent = isBookingBusy ? "جاري تأكيد الموعد..." : "تأكيد الموعد (" + draftSlotSelection.timeSlot + ")";
           } else {
             draftSummaryEl.textContent = "اختار ساعة من الفوق ثم انزل على زر تأكيد الموعد اللوطة.";
-            if (isMondayDateKey(selectedDay.dateKey)) {
-              draftGraceEl.textContent = getMondayPairedWithGraceText(selectedDay.dateKey);
-            } else if (selectedDay.offset === 0) {
-              draftGraceEl.textContent = "ملاحظة: حجز اليوم لازم يكون بعد ساعة على الأقل من الوقت الحالي، ومع +10 دقائق تأخير كحد أقصى.";
-            } else {
-              draftGraceEl.textContent = "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
-            }
+            draftGraceEl.textContent = isMondayDateKey(selectedDay.dateKey)
+              ? getMondayPairedWithGraceText(selectedDay.dateKey)
+              : "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
             confirmBtn.disabled = true;
             confirmBtn.textContent = "تأكيد الموعد";
           }
@@ -2438,7 +2457,7 @@
         DAILY_TIME_SLOTS.forEach(function (slot) {
           const cutoff = getCutoffTime(slot);
           const vipOnly = isVipOnlySlot(slot);
-          const isTooSoonOrPassed = isSlotTooSoonOrPassedForDate(selectedDay.dateKey, slot);
+          const isPassedOrTooSoon = isSlotUnavailableToday(selectedDay.dateKey, slot);
           const booking = activeList.find(function (b) {
             return b.dateKey === selectedDay.dateKey && b.timeSlot === slot;
           });
@@ -2481,8 +2500,8 @@
 
           const titleEl = document.createElement("strong");
           if (!booking) {
-            titleEl.textContent = isTooSoonOrPassed ? "⏳ أقل من ساعة / فات الوقت" : "متاح للحجز";
-            titleEl.style.color = isTooSoonOrPassed ? "#71717a" : "#a1a1aa";
+            titleEl.textContent = isPassedOrTooSoon ? "الموعد تعدّى" : "متاح للحجز";
+            titleEl.style.color = isPassedOrTooSoon ? "#71717a" : "#a1a1aa";
           } else if (booking.blockedByAdmin) {
             titleEl.textContent = "🔒 مسكّر من الحجّام";
             titleEl.style.color = "#fca5a5";
@@ -2956,6 +2975,14 @@
           }
         }
       });
+
+      if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function (err) {
+            console.error("SW registration failed:", err);
+          });
+        });
+      }
 
       (async function initApp() {
         await loadStoreFromCloud(true);
