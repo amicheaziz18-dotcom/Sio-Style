@@ -1859,11 +1859,11 @@
         }
       });
 
-      // Admin handlers (5 taps on logo or ?admin=1 only)
+      // Admin handlers (5 taps on logo within 5s or ?admin=1 only)
       document.getElementById("logoBtn").addEventListener("click", function () {
         logoTapCount += 1;
         clearTimeout(logoTapTimer);
-        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1400);
+        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 5000);
         if (logoTapCount >= 5) { logoTapCount = 0; openPinPrompt(); }
       });
       document.getElementById("cancelPinBtn").addEventListener("click", function () { pinSection.classList.add("hidden"); });
