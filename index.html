@@ -928,7 +928,7 @@
           <span class="badge">7 مدفوعة = 8 مجانية</span>
         </div>
         <p class="muted" style="margin-bottom: 12px;">
-          عمّر اسمك ورقم تليفونك وكلمة السر باش تتحصل على رابط بطاقتك الدائم ورمز الـ QR وتنجم تحجز موعدك.
+          عمّر اسمك ورقم تليفونك وكلمة السر باش تتحصل على بطاقتك ورمز الـ QR وتنجم تحجز موعدك.
         </p>
         <input id="regName" type="text" placeholder="الاسم واللقب (مثال: عزيز عميش)" />
         <input id="regPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
@@ -1025,13 +1025,10 @@
         </div>
       </div>
 
-      <div class="link-box">
-        <span class="muted">رابط بطاقتك الدائم (يبقى نفسه ديما):</span>
-        <div id="clientPermanentLink" class="link-text"></div>
-        <div class="btn-row-2" style="margin-top: 0;">
-          <button id="copyClientLinkBtn" type="button">نسخ الرابط</button>
-          <a id="waClientLinkBtn" class="btn" target="_blank" rel="noopener" href="#">إرسال واتساب</a>
-        </div>
+      <div class="install-help-box">
+        <strong>📲 تثبيت التطبيق على الشاشة الرئيسية:</strong><br />
+        • <strong>أندرويد (Chrome):</strong> اضغط على النقاط الثلاث (⋮) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br />
+        • <strong>آيفون (Safari):</strong> اضغط على زر المشاركة (↑) ← «إضافة إلى الصفحة الرئيسية».
       </div>
 
       <div class="qr-box">
@@ -1039,7 +1036,7 @@
           <canvas id="qrCanvas" width="160" height="160"></canvas>
           <img id="qrImgFallback" alt="QR Code" style="display:none; width:160px; height:160px;" />
         </div>
-        <span class="qr-note">امسح رمز QR ولا افتح الرابط الدائم في أي وقت ومن أي هاتف</span>
+        <span class="qr-note">امسح رمز QR لفتح رابط الموقع الموحّد في أي وقت ومن أي هاتف</span>
       </div>
     </section>
 
@@ -2334,13 +2331,6 @@
 
         renderClientBookingSection(client);
 
-        const permanentUrl = buildClientUrl(client.id);
-        document.getElementById("clientPermanentLink").textContent = permanentUrl;
-
-        const waPhone = toWhatsAppPhone(client.phone);
-        const waMsg = "رابط بطاقتك الدائم في SIO & STYLE (" + client.stamps + "/7): " + permanentUrl;
-        document.getElementById("waClientLinkBtn").href = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
-
         renderQr(buildSiteQrUrl());
       }
 
@@ -2405,7 +2395,7 @@
           if (result.existing) {
             showToast("الرقم هذا مسجّل مسبقاً — حلّينا بطاقتك ✅");
           } else {
-            showToast("مرحبا بيك! هذا رابط بطاقتك الدائم ✅");
+            showToast("مرحبا بيك! تم إنشاء بطاقتك ✅");
           }
           renderClientObject(targetClient);
         } finally {
@@ -2539,11 +2529,6 @@
 
       document.getElementById("copyBarberLinkBtn").addEventListener("click", function () {
         copyToClipboard(buildBarberUrl(), "تم نسخ رابط صفحة الحجّام ✅");
-      });
-
-      document.getElementById("copyClientLinkBtn").addEventListener("click", function () {
-        if (!currentClientObj) return;
-        copyToClipboard(buildClientUrl(currentClientObj.id), "تم نسخ رابط البطاقة الدائم ✅");
       });
 
       document.getElementById("requestStampBtn").addEventListener("click", async function () {
