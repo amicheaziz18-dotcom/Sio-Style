@@ -547,9 +547,8 @@
         <input id="regPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
         <input id="regPassword" type="password" placeholder="كلمة السر الخاصة بك" />
         <button id="submitRegBtn" class="btn-gold btn-full" type="button" onclick="handleRegisterClick()">إنشاء بطاقتي</button>
-        <div class="btn-row-2">
+        <div class="btn-row">
           <button id="showLoginBtn" type="button">لديّ بطاقة (تسجيل الدخول)</button>
-          <button id="openAdminFromAuthBtn" type="button">فضاء الحجّام</button>
         </div>
       </div>
 
@@ -561,9 +560,8 @@
         <input id="loginIdentifier" type="text" placeholder="رقم التليفون أو الاسم" />
         <input id="loginPassword" type="password" placeholder="كلمة السر" />
         <button id="loginBtn" class="btn-gold btn-full" type="button">دخول</button>
-        <div class="btn-row-2">
+        <div class="btn-row">
           <button id="showRegisterBtn" type="button">إنشاء بطاقة جديدة</button>
-          <button id="openAdminFromLoginBtn" type="button">فضاء الحجّام</button>
         </div>
       </div>
 
@@ -787,7 +785,7 @@
       const LOCAL_STORE_KEY = "sio_style_store_cache_v1";
 
       // SHA-256 hash of barber PIN (raw PIN is never stored in plain JS)
-      const ADMIN_PIN_HASH = "e2b7eb382d69fe02efbc34133e70e68153d5646f43898114086f6d4f0cf5b4a7";
+      const ADMIN_PIN_HASH = "9a0d22f6c74a4d09be832b4f2b82a50d2a16bb48e2943bb0c03ca58b745d05a5";
 
       const INACTIVE_DAYS = 21;
       const VIP_VISITS_THRESHOLD = 10;
@@ -1850,15 +1848,13 @@
         }
       });
 
-      // Admin handlers
+      // Admin handlers (5 taps on logo or ?admin=1 only)
       document.getElementById("logoBtn").addEventListener("click", function () {
         logoTapCount += 1;
         clearTimeout(logoTapTimer);
         logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1400);
         if (logoTapCount >= 5) { logoTapCount = 0; openPinPrompt(); }
       });
-      document.getElementById("openAdminFromAuthBtn").addEventListener("click", openPinPrompt);
-      document.getElementById("openAdminFromLoginBtn").addEventListener("click", openPinPrompt);
       document.getElementById("cancelPinBtn").addEventListener("click", function () { pinSection.classList.add("hidden"); });
 
       document.getElementById("submitPinBtn").addEventListener("click", async function () {
