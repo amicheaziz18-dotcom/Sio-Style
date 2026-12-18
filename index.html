@@ -14,7 +14,6 @@
     rel="apple-touch-icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2309090b'/%3E%3Ctext x='96' y='118' font-size='88' text-anchor='middle' fill='%23facc15'%3E%E2%9C%82%3C/text%3E%3C/svg%3E"
   />
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -111,22 +110,64 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .brand-icons {
-      font-size: 28px;
-      line-height: 1.1;
-    }
+    .brand-icons { font-size: 28px; line-height: 1.1; }
+    .brand-title { font-size: 26px; font-weight: 800; letter-spacing: 1px; color: #facc15; }
+    .brand-sub { margin-top: 8px; font-size: 14px; color: #d4d4d8; }
 
-    .brand-title {
-      font-size: 26px;
-      font-weight: 800;
+    /* Gold PROMO Banner */
+    .promo-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1f1907 0%, #141418 55%, #1d1706 100%);
+      border: 1.5px solid #facc15;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 22px rgba(250, 204, 21, 0.22);
+    }
+    .promo-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.14), transparent);
+      transform: skewX(-20deg);
+      animation: promoShine 4.5s infinite;
+      pointer-events: none;
+    }
+    @keyframes promoShine {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+    .promo-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .promo-title { font-size: 15px; font-weight: 800; color: #fde047; }
+    .promo-badge-gold {
+      background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #ca8a04 100%);
+      color: #09090b;
+      font-size: 12px;
+      font-weight: 900;
       letter-spacing: 1px;
-      color: #facc15;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #fef08a;
+      white-space: nowrap;
     }
+    .promo-text { font-size: 13px; color: #f4f4f5; line-height: 1.5; font-weight: 600; }
+    .promo-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .promo-expiry { font-size: 12px; color: #facc15; font-weight: 700; }
 
-    .brand-sub {
-      margin-top: 8px;
-      font-size: 14px;
-      color: #d4d4d8;
+    .promo-active-pill {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid #facc15;
+      color: #fde047;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .section-top {
@@ -137,25 +178,9 @@
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
-
-    .admin-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #f4f4f5;
-    }
-
-    .admin-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: #facc15;
-    }
+    .admin-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .section-title { font-size: 18px; font-weight: 700; color: #f4f4f5; }
+    .admin-title { font-size: 21px; font-weight: 800; color: #facc15; }
 
     .badge {
       background: rgba(250, 204, 21, 0.14);
@@ -167,11 +192,7 @@
       font-weight: 700;
       white-space: nowrap;
     }
-
-    .muted {
-      color: #a1a1aa;
-      font-size: 13px;
-    }
+    .muted { color: #a1a1aa; font-size: 13px; }
 
     .banner-free {
       background: rgba(34, 197, 94, 0.14);
@@ -205,37 +226,12 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
+    .top-appointment-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-appointment-title { font-size: 14px; font-weight: 800; color: #fde047; }
+    .top-appointment-sub { font-size: 12px; font-weight: 700; color: #e4e4e7; line-height: 1.45; }
 
-    .top-appointment-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .top-appointment-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fde047;
-    }
-
-    .top-appointment-sub {
-      font-size: 12px;
-      font-weight: 700;
-      color: #e4e4e7;
-      line-height: 1.45;
-    }
-
-    .stamps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
-
+    .stamps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
     .stamp {
       padding: 10px 6px;
       border-radius: 12px;
@@ -251,23 +247,9 @@
       justify-content: center;
       gap: 2px;
     }
-
-    .stamp.done {
-      background: rgba(250, 204, 21, 0.16);
-      border: 1px solid #facc15;
-      color: #facc15;
-    }
-
-    .stamp.free-slot {
-      border: 1px dashed rgba(74, 222, 128, 0.5);
-      color: #4ade80;
-    }
-
-    .stamp.free-ready {
-      background: #facc15;
-      border: 1px solid #facc15;
-      color: #09090b;
-    }
+    .stamp.done { background: rgba(250, 204, 21, 0.16); border: 1px solid #facc15; color: #facc15; }
+    .stamp.free-slot { border: 1px dashed rgba(74, 222, 128, 0.5); color: #4ade80; }
+    .stamp.free-ready { background: #facc15; border: 1px solid #facc15; color: #09090b; }
 
     .meta-row {
       display: flex;
@@ -290,32 +272,11 @@
       flex-direction: column;
       gap: 10px;
     }
+    .booking-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .booking-title { font-size: 15px; font-weight: 800; color: #facc15; }
 
-    .booking-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .booking-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #facc15;
-    }
-
-    .day-switch-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 390px) {
-      .day-switch-3 {
-        grid-template-columns: 1fr;
-      }
-    }
+    .day-switch-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 390px) { .day-switch-3 { grid-template-columns: 1fr; } }
 
     .day-btn {
       padding: 10px 6px;
@@ -331,19 +292,9 @@
       gap: 2px;
       text-align: center;
     }
+    .day-btn.active { background: rgba(250, 204, 21, 0.16); border-color: #facc15; color: #facc15; }
 
-    .day-btn.active {
-      background: rgba(250, 204, 21, 0.16);
-      border-color: #facc15;
-      color: #facc15;
-    }
-
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .slot-btn {
       padding: 10px 6px;
       border-radius: 12px;
@@ -358,65 +309,14 @@
       gap: 2px;
       direction: ltr;
     }
-
-    .slot-btn:hover:not(:disabled) {
-      background: rgba(250, 204, 21, 0.18);
-      border-color: #facc15;
-      color: #facc15;
-    }
-
-    .slot-btn.selected {
-      background: rgba(250, 204, 21, 0.24);
-      border: 2px solid #facc15;
-      color: #fde047;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
-    }
-
-    .slot-btn.booked {
-      background: #121216;
-      border-color: #27272f;
-      color: #52525b;
-      text-decoration: line-through;
-      cursor: not-allowed;
-      opacity: 0.7;
-    }
-
-    .slot-btn.passed {
-      background: #101014;
-      border-color: #23232a;
-      color: #52525b;
-      text-decoration: line-through;
-      cursor: not-allowed;
-      opacity: 0.55;
-    }
-
-    .slot-btn.vip-locked {
-      background: rgba(250, 204, 21, 0.06);
-      border: 1px dashed rgba(250, 204, 21, 0.45);
-      color: #eab308;
-      cursor: not-allowed;
-      opacity: 0.78;
-    }
-
-    .slot-btn.vip-slot {
-      border-color: rgba(250, 204, 21, 0.75);
-      background: rgba(250, 204, 21, 0.09);
-      color: #fde047;
-    }
-
-    .slot-btn.mine {
-      background: rgba(34, 197, 94, 0.18);
-      border-color: #22c55e;
-      color: #86efac;
-      text-decoration: none;
-      opacity: 1;
-    }
-
-    .slot-sub {
-      font-size: 10px;
-      font-weight: 700;
-      direction: rtl;
-    }
+    .slot-btn:hover:not(:disabled) { background: rgba(250, 204, 21, 0.18); border-color: #facc15; color: #facc15; }
+    .slot-btn.selected { background: rgba(250, 204, 21, 0.24); border: 2px solid #facc15; color: #fde047; }
+    .slot-btn.booked { background: #121216; border-color: #27272f; color: #52525b; text-decoration: line-through; cursor: not-allowed; opacity: 0.7; }
+    .slot-btn.passed { background: #101014; border-color: #23232a; color: #52525b; text-decoration: line-through; cursor: not-allowed; opacity: 0.55; }
+    .slot-btn.vip-locked { background: rgba(250, 204, 21, 0.06); border: 1px dashed rgba(250, 204, 21, 0.45); color: #eab308; cursor: not-allowed; opacity: 0.78; }
+    .slot-btn.vip-slot { border-color: rgba(250, 204, 21, 0.75); background: rgba(250, 204, 21, 0.09); color: #fde047; }
+    .slot-btn.mine { background: rgba(34, 197, 94, 0.18); border-color: #22c55e; color: #86efac; text-decoration: none; opacity: 1; }
+    .slot-sub { font-size: 10px; font-weight: 700; direction: rtl; }
 
     .draft-confirm-box {
       background: #141418;
@@ -426,22 +326,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 2px;
     }
-
-    .draft-confirm-summary {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f4f4f5;
-      line-height: 1.5;
-    }
-
-    .grace-note-inline {
-      font-size: 12px;
-      font-weight: 700;
-      color: #facc15;
-      line-height: 1.45;
-    }
+    .draft-confirm-summary { font-size: 13px; font-weight: 700; color: #f4f4f5; line-height: 1.5; }
+    .grace-note-inline { font-size: 12px; font-weight: 700; color: #facc15; line-height: 1.45; }
 
     .active-booking-card {
       background: rgba(34, 197, 94, 0.12);
@@ -452,21 +339,8 @@
       flex-direction: column;
       gap: 8px;
     }
-
-    .active-booking-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .active-booking-info {
-      font-size: 13px;
-      font-weight: 700;
-      color: #86efac;
-    }
-
+    .active-booking-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .active-booking-info { font-size: 13px; font-weight: 700; color: #86efac; }
     .active-booking-grace {
       font-size: 12px;
       font-weight: 700;
@@ -478,55 +352,11 @@
       line-height: 1.45;
     }
 
-    .link-box {
-      background: #0d0d10;
-      border: 1px solid #27272f;
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .link-text {
-      font-size: 11px;
-      color: #eab308;
-      word-break: break-all;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .btn-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn-row-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    @media (min-width: 520px) {
-      .btn-row-4 {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .btn-full {
-      width: 100%;
-    }
+    .btn-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }
+    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-row-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    @media (min-width: 520px) { .btn-row-4 { grid-template-columns: repeat(4, 1fr); } }
+    .btn-full { width: 100%; }
 
     button, .btn {
       padding: 11px 12px;
@@ -544,83 +374,27 @@
       gap: 6px;
       transition: 0.15s ease;
     }
-
-    button:hover:not(:disabled), .btn:hover {
-      background: #24242c;
-    }
-
-    button:disabled {
-      cursor: not-allowed;
-      opacity: 0.55;
-    }
-
-    .btn-gold {
-      background: #facc15;
-      color: #09090b;
-      border-color: #facc15;
-    }
-
-    .btn-gold:hover:not(:disabled) {
-      background: #eab308;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-ok {
-      background: #22c55e;
-      color: #07130b;
-      border-color: #22c55e;
-    }
-
-    .btn-sm {
-      padding: 7px 10px;
-      font-size: 12px;
-      border-radius: 10px;
-    }
-
-    .qr-box {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid #27272f;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .qr-frame {
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 184px;
-      min-height: 184px;
-    }
-
-    .qr-note {
-      font-size: 12px;
-      color: #a1a1aa;
-      text-align: center;
-    }
+    button:hover:not(:disabled), .btn:hover { background: #24242c; }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+    .btn-gold { background: #facc15; color: #09090b; border-color: #facc15; }
+    .btn-gold:hover:not(:disabled) { background: #eab308; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-ok { background: #22c55e; color: #07130b; border-color: #22c55e; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
 
     .install-help-box {
       background: #0d0d10;
-      border: 1px dashed rgba(250, 204, 21, 0.35);
+      border: 1px dashed rgba(250, 204, 21, 0.38);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 12px;
       margin-top: 12px;
       font-size: 12px;
       color: #d4d4d8;
-      line-height: 1.55;
+      line-height: 1.6;
     }
+    .install-help-box h4 { color: #fde047; font-size: 13px; margin-bottom: 6px; }
 
-    input {
+    input, textarea {
       width: 100%;
       padding: 12px 13px;
       border-radius: 12px;
@@ -631,10 +405,7 @@
       margin-bottom: 10px;
       outline: none;
     }
-
-    input:focus {
-      border-color: #facc15;
-    }
+    input:focus, textarea:focus { border-color: #facc15; }
 
     label.check-row {
       display: flex;
@@ -645,25 +416,10 @@
       margin-bottom: 12px;
       cursor: pointer;
     }
+    label.check-row input[type="checkbox"] { width: auto; margin: 0; }
 
-    label.check-row input[type="checkbox"] {
-      width: auto;
-      margin: 0;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 560px) {
-      .tabs {
-        grid-template-columns: repeat(6, 1fr);
-      }
-    }
-
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 16px; }
+    @media (min-width: 560px) { .tabs { grid-template-columns: repeat(7, 1fr); } }
     .tab-btn {
       padding: 10px 6px;
       font-size: 12px;
@@ -672,12 +428,7 @@
       border-color: #27272f;
       border-radius: 12px;
     }
-
-    .tab-btn.active {
-      background: rgba(250, 204, 21, 0.16);
-      color: #facc15;
-      border-color: rgba(250, 204, 21, 0.45);
-    }
+    .tab-btn.active { background: rgba(250, 204, 21, 0.16); color: #facc15; border-color: rgba(250, 204, 21, 0.45); }
 
     .client-item {
       background: #0d0d10;
@@ -686,70 +437,17 @@
       padding: 14px;
       margin-bottom: 10px;
     }
+    .client-item.vip-item { border-color: rgba(250, 204, 21, 0.65); }
+    .client-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
 
-    .client-item.vip-item {
-      border-color: rgba(250, 204, 21, 0.65);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.12);
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 520px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box { background: #0d0d10; border: 1px solid #27272f; border-radius: 16px; padding: 14px 10px; text-align: center; }
+    .stat-num { font-size: 24px; font-weight: 800; color: #facc15; margin-bottom: 4px; }
 
-    .client-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 520px) {
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .stat-box {
-      background: #0d0d10;
-      border: 1px solid #27272f;
-      border-radius: 16px;
-      padding: 14px 10px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 24px;
-      font-weight: 800;
-      color: #facc15;
-      margin-bottom: 4px;
-    }
-
-    .top5-card {
-      background: #0d0d10;
-      border: 1px solid rgba(250, 204, 21, 0.22);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .top5-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .top5-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #facc15;
-    }
-
+    .top5-card { background: #0d0d10; border: 1px solid rgba(250, 204, 21, 0.22); border-radius: 16px; padding: 14px; }
+    .top5-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .top5-title { font-size: 15px; font-weight: 800; color: #facc15; }
     .top5-row {
       display: flex;
       justify-content: space-between;
@@ -761,18 +459,8 @@
       border: 1px solid #23232b;
       margin-bottom: 8px;
     }
-
-    .top5-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .top5-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .top5-row:last-child { margin-bottom: 0; }
+    .top5-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .rank-pill {
       width: 28px;
       height: 28px;
@@ -787,31 +475,21 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .top5-name { font-size: 14px; font-weight: 700; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top5-sub { font-size: 12px; color: #a1a1aa; }
 
-    .top5-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #f4f4f5;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top5-sub {
-      font-size: 12px;
-      color: #a1a1aa;
-    }
-
-    .top5-right {
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     .toast {
       position: fixed;
@@ -842,28 +520,64 @@
       <p class="brand-sub">حجامة رجالية — 7 حجامات والثامنة بلاش</p>
     </header>
 
-    <section id="registerSection" class="card">
-      <div class="section-top">
-        <span class="section-title">سجّل بطاقة الحريف متاعك</span>
-        <span class="badge">7 مدفوعة = 8 مجانية</span>
+    <!-- Global Gold PROMO Banner -->
+    <section id="globalPromoBanner" class="promo-banner hidden">
+      <div class="promo-top">
+        <span id="promoTitle" class="promo-title">عرض خاص للحرفاء 🔥</span>
+        <span id="promoBadge" class="promo-badge-gold">PROMO</span>
       </div>
-      <p class="muted" style="margin-bottom: 12px;">
-        عمّر اسمك ورقم تليفونك باش تتحصل على رابط بطاقتك الدائم ورمز الـ QR وتنجم تحجز موعدك.
-      </p>
-      <input id="regName" type="text" placeholder="الاسم واللقب (مثال: عزيز عميش)" />
-      <input id="regPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
-      <button id="submitRegBtn" class="btn-gold btn-full" type="button" onclick="handleRegisterClick()">إنشاء بطاقتي</button>
-      <div class="install-help-box">
-        <strong>📲 تثبيت التطبيق على الهاتف:</strong> أندرويد (⋮ &larr; إضافة إلى الشاشة الرئيسية) • آيفون سفاري (مشاركة &uarr; &larr; إضافة إلى الصفحة الرئيسية).
+      <p id="promoText" class="promo-text"></p>
+      <div class="promo-footer">
+        <small id="promoExpiry" class="promo-expiry"></small>
+        <button id="bookOfferBtn" class="btn-gold btn-sm" type="button">احجز العرض</button>
       </div>
     </section>
 
+    <!-- Unified Auth (Register / Login) -->
+    <section id="registerSection" class="card">
+      <div id="registerView">
+        <div class="section-top">
+          <span class="section-title">سجّل بطاقة الحريف متاعك</span>
+          <span class="badge">7 مدفوعة = 8 مجانية</span>
+        </div>
+        <p class="muted" style="margin-bottom: 12px;">
+          عمّر اسمك ورقم تليفونك وكلمة السر باش تدخل لبطاقتك في أي وقت من الرابط الموحّد.
+        </p>
+        <input id="regName" type="text" placeholder="الاسم واللقب (مثال: عزيز عميش)" />
+        <input id="regPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
+        <input id="regPassword" type="password" placeholder="كلمة السر الخاصة بك" />
+        <button id="submitRegBtn" class="btn-gold btn-full" type="button" onclick="handleRegisterClick()">إنشاء بطاقتي</button>
+        <div class="btn-row-2">
+          <button id="showLoginBtn" type="button">لديّ بطاقة (تسجيل الدخول)</button>
+          <button id="openAdminFromAuthBtn" type="button">فضاء الحجّام</button>
+        </div>
+      </div>
+
+      <div id="loginView" class="hidden">
+        <div class="section-top">
+          <span class="section-title">تسجيل الدخول</span>
+          <span class="badge">بطاقة واحدة</span>
+        </div>
+        <input id="loginIdentifier" type="text" placeholder="رقم التليفون أو الاسم" />
+        <input id="loginPassword" type="password" placeholder="كلمة السر" />
+        <button id="loginBtn" class="btn-gold btn-full" type="button">دخول</button>
+        <div class="btn-row-2">
+          <button id="showRegisterBtn" type="button">إنشاء بطاقة جديدة</button>
+          <button id="openAdminFromLoginBtn" type="button">فضاء الحجّام</button>
+        </div>
+      </div>
+
+      <div id="installSlotAuth"></div>
+    </section>
+
+    <!-- Client Card & Booking -->
     <section id="clientCardSection" class="card hidden">
       <div class="section-top">
         <span id="clientNameDisplay" class="section-title">بطاقة الحريف</span>
         <div class="title-badges">
           <span id="clientVipBadge" class="vip-badge hidden">👑 VIP</span>
           <span class="badge">7 مدفوعة = 8 مجانية</span>
+          <button id="logoutClientBtn" class="btn-danger btn-sm" type="button">خروج</button>
         </div>
       </div>
       <p id="clientPhoneDisplay" class="muted"></p>
@@ -892,10 +606,11 @@
       </div>
       <p id="requestStatusText" class="muted" style="margin-top: 8px; text-align: center;"></p>
 
-      <div class="booking-box">
+      <div id="bookingBox" class="booking-box">
         <div class="booking-header">
           <span class="booking-title">📅 احجز موعدك (اليوم، غدوة، أو بعد غدوة)</span>
         </div>
+        <div id="promoSelectedNotice" class="promo-active-pill hidden">✨ تم تفعيل العرض مع حجزك</div>
         <p class="muted">أوقات العمل: 11:00 صباحاً → 21:00 ليلاً (راحة 16:00 - 17:00)</p>
         <div id="clientMondayNotice" class="monday-banner hidden"></div>
 
@@ -924,24 +639,10 @@
         </div>
       </div>
 
-      <div class="link-box">
-        <span class="muted">رابط بطاقتك الدائم (يبقى نفسه ديما):</span>
-        <div id="clientPermanentLink" class="link-text"></div>
-        <div class="btn-row-2" style="margin-top: 0;">
-          <button id="copyClientLinkBtn" type="button">نسخ الرابط</button>
-          <a id="waClientLinkBtn" class="btn" target="_blank" rel="noopener" href="#">إرسال واتساب</a>
-        </div>
-      </div>
-
-      <div class="qr-box">
-        <div class="qr-frame">
-          <canvas id="qrCanvas" width="160" height="160"></canvas>
-          <img id="qrImgFallback" alt="QR Code" style="display:none; width:160px; height:160px;" />
-        </div>
-        <span class="qr-note">امسح رمز QR ولا افتح الرابط الدائم في أي وقت ومن أي هاتف</span>
-      </div>
+      <div id="installSlotClient"></div>
     </section>
 
+    <!-- PIN Prompt -->
     <section id="pinSection" class="card hidden">
       <div class="section-top">
         <span class="section-title">دخول صفحة الحجّام</span>
@@ -952,11 +653,12 @@
       <button id="submitPinBtn" class="btn-gold btn-full" type="button">تأكيد الدخول</button>
     </section>
 
+    <!-- Admin Section -->
     <section id="adminSection" class="card admin-card hidden">
       <div class="section-top">
         <div>
           <div class="admin-title">✂️ فضاء الحجّام — SIO &amp; STYLE</div>
-          <div class="muted">إدارة المواعيد، الطلبات، الحرفاء، التذكيرات، والإحصائيات</div>
+          <div class="muted">إدارة البرومو، المواعيد، الطلبات، الحرفاء، كلمات السر، والإحصائيات</div>
         </div>
         <div class="admin-actions">
           <button id="refreshAdminBtn" type="button">🔄 تحديث</button>
@@ -964,14 +666,9 @@
         </div>
       </div>
 
-      <div class="link-box" style="margin-top: 0; margin-bottom: 14px;">
-        <span class="muted">رابط صفحة الحجّام المباشرة (تطلب الرمز السري ديما):</span>
-        <div id="barberPermanentLink" class="link-text"></div>
-        <button id="copyBarberLinkBtn" class="btn-gold btn-full" type="button">نسخ رابط صفحة الحجّام</button>
-      </div>
-
       <div class="tabs">
-        <button class="tab-btn active" data-tab="bookings" type="button">المواعيد <span id="bookingsCountBadge">(0)</span></button>
+        <button class="tab-btn active" data-tab="promo" type="button">البرومو</button>
+        <button class="tab-btn" data-tab="bookings" type="button">المواعيد <span id="bookingsCountBadge">(0)</span></button>
         <button class="tab-btn" data-tab="requests" type="button">الطلبات <span id="reqCountBadge">(0)</span></button>
         <button class="tab-btn" data-tab="clients" type="button">الحرفاء</button>
         <button class="tab-btn" data-tab="new" type="button">جديد</button>
@@ -979,7 +676,20 @@
         <button class="tab-btn" data-tab="stats" type="button">إحصائيات</button>
       </div>
 
-      <div id="tab-bookings">
+      <div id="tab-promo">
+        <p class="muted" style="margin-bottom: 10px;">نشر أو إيقاف عرض PROMO الذهبي لجميع الحرفاء:</p>
+        <input id="adminPromoTitle" type="text" placeholder="عنوان العرض (مثال: عرض خاص للحرفاء 🔥)" />
+        <textarea id="adminPromoText" rows="2" placeholder="نص العرض"></textarea>
+        <input id="adminPromoBadge" type="text" placeholder="شارة العرض (PROMO)" />
+        <input id="adminPromoExpiry" type="date" />
+        <label class="check-row">
+          <input id="adminPromoActive" type="checkbox" />
+          <span>تفعيل العرض الذهبي</span>
+        </label>
+        <button id="publishPromoBtn" class="btn-gold btn-full" type="button">نشر العرض لجميع الحرفاء</button>
+      </div>
+
+      <div id="tab-bookings" class="hidden">
         <p class="muted" style="margin-bottom: 10px;">
           مواعيد اليوم، غدوة، وبعد غدوة (مهلة تأخير قصوى +10 دقائق):
         </p>
@@ -1008,6 +718,7 @@
       <div id="tab-new" class="hidden">
         <input id="newName" type="text" placeholder="اسم الحريف (مثال: عزيز عميش)" />
         <input id="newPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
+        <input id="newPassword" type="password" placeholder="كلمة سر مبدئية (اختياري)" />
         <label class="check-row">
           <input id="countTodayCut" type="checkbox" checked />
           <span>احسب حجامة اليوم كأول ختمة (1)</span>
@@ -1024,38 +735,14 @@
 
       <div id="tab-stats" class="hidden">
         <div class="stats-grid">
-          <div class="stat-box">
-            <div id="statTotalClients" class="stat-num">0</div>
-            <div class="muted">جملة الحرفاء</div>
-          </div>
-          <div class="stat-box">
-            <div id="statMonthVisits" class="stat-num">0</div>
-            <div class="muted">حجامات هذا الشهر</div>
-          </div>
-          <div class="stat-box">
-            <div id="statTodayVisits" class="stat-num">0</div>
-            <div class="muted">حجامات اليوم</div>
-          </div>
-          <div class="stat-box">
-            <div id="statAllVisits" class="stat-num">0</div>
-            <div class="muted">جملة الحجامات</div>
-          </div>
-          <div class="stat-box">
-            <div id="statFreeGiven" class="stat-num">0</div>
-            <div class="muted">حجامات مجانية</div>
-          </div>
-          <div class="stat-box">
-            <div id="statReadyFree" class="stat-num">0</div>
-            <div class="muted">جاهزون للـ 8 بلاش</div>
-          </div>
-          <div class="stat-box">
-            <div id="statAvgVisits" class="stat-num">0</div>
-            <div class="muted">معدل الحجامات / حريف</div>
-          </div>
-          <div class="stat-box">
-            <div id="statOverdue21" class="stat-num">0</div>
-            <div class="muted">متأخرون (+21 يوم)</div>
-          </div>
+          <div class="stat-box"><div id="statTotalClients" class="stat-num">0</div><div class="muted">جملة الحرفاء</div></div>
+          <div class="stat-box"><div id="statMonthVisits" class="stat-num">0</div><div class="muted">حجامات هذا الشهر</div></div>
+          <div class="stat-box"><div id="statTodayVisits" class="stat-num">0</div><div class="muted">حجامات اليوم</div></div>
+          <div class="stat-box"><div id="statAllVisits" class="stat-num">0</div><div class="muted">جملة الحجامات</div></div>
+          <div class="stat-box"><div id="statFreeGiven" class="stat-num">0</div><div class="muted">حجامات مجانية</div></div>
+          <div class="stat-box"><div id="statReadyFree" class="stat-num">0</div><div class="muted">جاهزون للـ 8 بلاش</div></div>
+          <div class="stat-box"><div id="statAvgVisits" class="stat-num">0</div><div class="muted">معدل الحجامات / حريف</div></div>
+          <div class="stat-box"><div id="statOverdue21" class="stat-num">0</div><div class="muted">متأخرون (+21 يوم)</div></div>
         </div>
 
         <div class="top5-card">
@@ -1069,6 +756,25 @@
     </section>
   </div>
 
+  <!-- Legacy Migration Modal -->
+  <div id="migrationModal" class="modal-backdrop hidden">
+    <div class="card" style="width:100%;max-width:400px;">
+      <h3 class="section-title" style="color:#fde047;margin-bottom:6px;">🔐 أنشئ كلمة السر الخاصة بك</h3>
+      <p id="migrationClientLabel" class="muted" style="margin-bottom:10px;"></p>
+      <input id="migrationPasswordInput" type="password" placeholder="أدخل كلمة سر جديدة" />
+      <button id="saveMigrationPasswordBtn" class="btn-gold btn-full" type="button">حفظ والدخول</button>
+    </div>
+  </div>
+
+  <!-- Reusable Install Guide Template (Text Only) -->
+  <template id="installGuideTemplate">
+    <div class="install-help-box">
+      <h4>📲 تثبيت التطبيق على الشاشة الرئيسية</h4>
+      <div><strong>أندرويد (Chrome):</strong> اضغط على النقاط الثلاث (⋮) &larr; «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+      <div><strong>آيفون (Safari):</strong> اضغط على زر المشاركة (&uarr;) &larr; «إضافة إلى الصفحة الرئيسية».</div>
+    </div>
+  </template>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -1077,37 +783,44 @@
       const JSONBIN_API_KEY = "$2a$10$5RjIeyJFSA9FlLpHkBUHG.xwwICVEMjRIVEtsNGPkaEoRJcdEhz8a";
 
       const ADMIN_PAGE_KEY = "sio_style_admin_page_v1";
+      const CLIENT_SESSION_KEY = "sio_style_client_session_v1";
       const LOCAL_STORE_KEY = "sio_style_store_cache_v1";
-      const ADMIN_PIN = "62330301019";
+
+      // SHA-256 hash of barber PIN (raw PIN is never stored in plain JS)
+      const ADMIN_PIN_HASH = "e2b7eb382d69fe02efbc34133e70e68153d5646f43898114086f6d4f0cf5b4a7";
+
       const INACTIVE_DAYS = 21;
       const VIP_VISITS_THRESHOLD = 10;
       const GRACE_MINUTES = 10;
       const TODAY_MIN_LEAD_MINUTES = 60;
       const MONDAY_SURCHARGE_TEXT = "+40% (14 د.ت)";
 
-      // Working hours: 11:00 -> 20:30 regular, 21:40 VIP ONLY (rest 16:00 -> 17:00)
       const DAILY_TIME_SLOTS = [
-        "11:00",
-        "12:10",
-        "13:20",
-        "14:30",
-        "17:00",
-        "18:10",
-        "19:20",
-        "20:30",
-        "21:40"
+        "11:00", "12:10", "13:20", "14:30",
+        "17:00", "18:10", "19:20", "20:30", "21:40"
       ];
       const VIP_ONLY_SLOTS = ["21:40"];
 
       let clientsCache = [];
       let requestsCache = [];
       let bookingsCache = [];
+      let promoCache = {
+        active: false,
+        title: "عرض خاص للحرفاء 🔥",
+        text: "خصم 20% على الحجامة هذا الأسبوع — احجز بلاصتك قبل ما تتسكر!",
+        badge: "PROMO",
+        expiresAt: ""
+      };
+
       let currentClientObj = null;
+      let selectedPromoForBooking = false;
+      let pendingMigrationClientId = null;
+
       let isRegisterBusy = false;
       let isBookingBusy = false;
-      let selectedClientDayOffset = 0; // 0 = اليوم, 1 = غدوة, 2 = بعد غدوة
-      let selectedAdminDayOffset = 0; // 0 = اليوم, 1 = غدوة, 2 = بعد غدوة
-      let draftSlotSelection = null; // { dateKey, timeSlot }
+      let selectedClientDayOffset = 0;
+      let selectedAdminDayOffset = 0;
+      let draftSlotSelection = null;
 
       const appContainer = document.getElementById("appContainer");
       const mainHeader = document.getElementById("mainHeader");
@@ -1119,6 +832,27 @@
 
       let logoTapCount = 0;
       let logoTapTimer = null;
+
+      async function sha256Hex(value) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value || "")));
+        return [...new Uint8Array(buf)].map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      }
+
+      async function verifyAdminPin(pinText) {
+        const hash = await sha256Hex(String(pinText || "").trim());
+        return hash === ADMIN_PIN_HASH;
+      }
+
+      function mountInstallGuides() {
+        const tpl = document.getElementById("installGuideTemplate");
+        if (!tpl) return;
+        ["installSlotAuth", "installSlotClient"].forEach(function (id) {
+          const slot = document.getElementById(id);
+          if (!slot) return;
+          slot.innerHTML = "";
+          slot.appendChild(tpl.content.cloneNode(true));
+        });
+      }
 
       function isVipClient(client) {
         return Number((client && client.totalVisits) || 0) >= VIP_VISITS_THRESHOLD;
@@ -1139,39 +873,43 @@
         if (!dateKey) return null;
         const parts = String(dateKey).trim().split("-");
         if (parts.length !== 3) return null;
-        const y = Number(parts[0]);
-        const m = Number(parts[1]);
-        const d = Number(parts[2]);
+        const y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
         if (!y || !m || !d) return null;
         return new Date(y, m - 1, d);
       }
 
       function isMondayDateKey(dateKey) {
         const d = parseDateKeyToLocalDate(dateKey);
-        if (!d || Number.isNaN(d.getTime())) return false;
-        return d.getDay() === 1;
+        return d && !Number.isNaN(d.getTime()) && d.getDay() === 1;
       }
 
       function isTodayMonday() {
         return new Date().getDay() === 1;
       }
 
-      // Today's slot must be at least 1 hour (60 min) in the future; label shown is "الموعد تعدّى"
       function isSlotUnavailableToday(dateKey, timeSlot) {
         if (dateKey !== getDateKeyByOffset(0)) return false;
         const parts = String(timeSlot || "").split(":");
         if (parts.length !== 2) return false;
-        const slotH = Number(parts[0]);
-        const slotM = Number(parts[1]);
+        const slotH = Number(parts[0]), slotM = Number(parts[1]);
         if (Number.isNaN(slotH) || Number.isNaN(slotM)) return false;
-
         const now = new Date();
-        const nowTotalMinutes = now.getHours() * 60 + now.getMinutes();
-        const slotTotalMinutes = slotH * 60 + slotM;
-        return (slotTotalMinutes - nowTotalMinutes) < TODAY_MIN_LEAD_MINUTES;
+        return (slotH * 60 + slotM) - (now.getHours() * 60 + now.getMinutes()) < TODAY_MIN_LEAD_MINUTES;
       }
 
-      // Monday rule appears ONLY when dateKey is Monday, paired with the 10-minute grace warning
+      function addMinutesToTimeSlot(timeSlot, minutesToAdd) {
+        const parts = String(timeSlot || "").split(":");
+        if (parts.length !== 2) return timeSlot;
+        const h = Number(parts[0]), m = Number(parts[1]);
+        if (Number.isNaN(h) || Number.isNaN(m)) return timeSlot;
+        const total = (h * 60 + m + Number(minutesToAdd || 0)) % (24 * 60);
+        return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+      }
+
+      function getCutoffTime(timeSlot) {
+        return addMinutesToTimeSlot(timeSlot, GRACE_MINUTES);
+      }
+
       function getMondayPairedWithGraceText(dateKey, timeSlot) {
         if (!isMondayDateKey(dateKey)) return "";
         const slotPart = timeSlot ? " (موعدك " + timeSlot + " — آخر حضور " + getCutoffTime(timeSlot) + ")" : "";
@@ -1187,8 +925,7 @@
       }
 
       function setAdminLayoutWide(enabled) {
-        if (!appContainer) return;
-        appContainer.classList.toggle("admin-wide", Boolean(enabled));
+        if (appContainer) appContainer.classList.toggle("admin-wide", Boolean(enabled));
       }
 
       function showToast(msg) {
@@ -1196,83 +933,44 @@
         toastEl.textContent = msg;
         toastEl.classList.remove("hidden");
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () {
-          toastEl.classList.add("hidden");
-        }, 2800);
-      }
-
-      function verifyAdminPin(pinText) {
-        return String(pinText || "").trim() === ADMIN_PIN;
-      }
-
-      function addMinutesToTimeSlot(timeSlot, minutesToAdd) {
-        const parts = String(timeSlot || "").split(":");
-        if (parts.length !== 2) return timeSlot;
-        const h = Number(parts[0]);
-        const m = Number(parts[1]);
-        if (Number.isNaN(h) || Number.isNaN(m)) return timeSlot;
-        const total = (h * 60 + m + Number(minutesToAdd || 0)) % (24 * 60);
-        const outH = String(Math.floor(total / 60)).padStart(2, "0");
-        const outM = String(total % 60).padStart(2, "0");
-        return outH + ":" + outM;
-      }
-
-      function getCutoffTime(timeSlot) {
-        return addMinutesToTimeSlot(timeSlot, GRACE_MINUTES);
+        showToast._t = setTimeout(function () { toastEl.classList.add("hidden"); }, 2800);
       }
 
       function getDateKeyByOffset(offsetDays) {
         const now = new Date();
-        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + Number(offsetDays || 0));
-        return formatLocalYmd(target);
+        return formatLocalYmd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + Number(offsetDays || 0)));
       }
 
       function getDayInfo(offsetDays) {
         const dateKey = getDateKeyByOffset(offsetDays);
         const d = parseDateKeyToLocalDate(dateKey) || new Date();
-        const label = offsetDays === 0 ? "اليوم" : (offsetDays === 1 ? "غدوة" : "بعد غدوة");
-        const shortDate = d.toLocaleDateString("ar-TN", {
-          weekday: "short",
-          day: "2-digit",
-          month: "2-digit"
-        });
-        return { offset: offsetDays, dateKey: dateKey, label: label, shortDate: shortDate };
+        return {
+          offset: offsetDays,
+          dateKey: dateKey,
+          label: offsetDays === 0 ? "اليوم" : (offsetDays === 1 ? "غدوة" : "بعد غدوة"),
+          shortDate: d.toLocaleDateString("ar-TN", { weekday: "short", day: "2-digit", month: "2-digit" })
+        };
       }
 
       function formatBookingDateLabel(dateKey) {
-        const d0 = getDateKeyByOffset(0);
-        const d1 = getDateKeyByOffset(1);
-        const d2 = getDateKeyByOffset(2);
+        const d0 = getDateKeyByOffset(0), d1 = getDateKeyByOffset(1), d2 = getDateKeyByOffset(2);
         const d = parseDateKeyToLocalDate(dateKey);
-        const shortDate = (!d || Number.isNaN(d.getTime()))
-          ? dateKey
-          : d.toLocaleDateString("ar-TN", { day: "2-digit", month: "2-digit" });
+        const shortDate = (!d || Number.isNaN(d.getTime())) ? dateKey : d.toLocaleDateString("ar-TN", { day: "2-digit", month: "2-digit" });
         if (dateKey === d0) return "اليوم (" + shortDate + ")";
         if (dateKey === d1) return "غدوة (" + shortDate + ")";
         if (dateKey === d2) return "بعد غدوة (" + shortDate + ")";
         return shortDate;
       }
 
-      function getAllowedBookableDates() {
-        return [getDateKeyByOffset(0), getDateKeyByOffset(1), getDateKeyByOffset(2)];
-      }
-
-      function getAdminVisibleDates() {
-        return [getDateKeyByOffset(0), getDateKeyByOffset(1), getDateKeyByOffset(2)];
-      }
-
+      function getAllowedBookableDates() { return [getDateKeyByOffset(0), getDateKeyByOffset(1), getDateKeyByOffset(2)]; }
+      function getAdminVisibleDates() { return [getDateKeyByOffset(0), getDateKeyByOffset(1), getDateKeyByOffset(2)]; }
       function getActiveBookableBookings(list) {
         const allowed = getAllowedBookableDates();
-        return (list || []).filter(function (b) {
-          return allowed.includes(b.dateKey);
-        });
+        return (list || []).filter(function (b) { return allowed.includes(b.dateKey); });
       }
-
       function getAdminVisibleBookings(list) {
         const allowed = getAdminVisibleDates();
-        return (list || []).filter(function (b) {
-          return allowed.includes(b.dateKey);
-        });
+        return (list || []).filter(function (b) { return allowed.includes(b.dateKey); });
       }
 
       function normalizeClient(row) {
@@ -1281,6 +979,7 @@
           id: row.id,
           name: row.name || "",
           phone: row.phone || "",
+          password: row.password || "",
           stamps: Number(row.stamps || 0),
           totalVisits: Number(row.totalVisits || 0),
           freeGiven: Number(row.freeGiven || 0),
@@ -1314,6 +1013,8 @@
           clientName: row.clientName || "حريف",
           clientPhone: row.clientPhone || "",
           blockedByAdmin: Boolean(row.blockedByAdmin),
+          promoApplied: Boolean(row.promoApplied),
+          promoBadge: row.promoBadge || "",
           createdAt: row.createdAt || null
         };
       }
@@ -1326,37 +1027,51 @@
           return {
             clients: (Array.isArray(parsed.clients) ? parsed.clients : []).map(normalizeClient).filter(Boolean),
             requests: (Array.isArray(parsed.requests) ? parsed.requests : []).map(normalizeRequest).filter(Boolean),
-            bookings: (Array.isArray(parsed.bookings) ? parsed.bookings : []).map(normalizeBooking).filter(Boolean)
+            bookings: (Array.isArray(parsed.bookings) ? parsed.bookings : []).map(normalizeBooking).filter(Boolean),
+            promo: Object.assign({}, promoCache, parsed.promo || {})
           };
-        } catch (err) {
-          return null;
-        }
+        } catch (err) { return null; }
       }
 
-      function writeLocalStore(cList, rList, bList) {
+      function writeLocalStore(cList, rList, bList, pObj) {
         try {
           window.localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify({
             clients: cList,
             requests: rList,
-            bookings: bList
+            bookings: bList,
+            promo: pObj || promoCache
           }));
         } catch (err) {}
       }
 
-      function purgeClientFromLocalStore(clientId) {
-        if (!clientId) return;
-        const local = readLocalStore();
-        if (!local) return;
-        const nextC = local.clients.filter(function (c) { return c.id !== clientId; });
-        const nextR = local.requests.filter(function (r) { return r.clientId !== clientId; });
-        const nextB = local.bookings.filter(function (b) { return b.clientId !== clientId; });
-        writeLocalStore(nextC, nextR, nextB);
+      function waitMs(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+      function isPromoValid() {
+        if (!promoCache || !promoCache.active) return false;
+        if (!promoCache.expiresAt) return true;
+        return new Date().toISOString().slice(0, 10) <= promoCache.expiresAt;
       }
 
-      function waitMs(ms) {
-        return new Promise(function (resolve) {
-          setTimeout(resolve, ms);
-        });
+      function renderPromoBanner() {
+        const banner = document.getElementById("globalPromoBanner");
+        if (!banner) return;
+        if (!isPromoValid()) {
+          banner.classList.add("hidden");
+          selectedPromoForBooking = false;
+          updatePromoNotice();
+          return;
+        }
+        banner.classList.remove("hidden");
+        document.getElementById("promoTitle").textContent = promoCache.title || "عرض خاص للحرفاء 🔥";
+        document.getElementById("promoBadge").textContent = promoCache.badge || "PROMO";
+        document.getElementById("promoText").textContent = promoCache.text || "";
+        document.getElementById("promoExpiry").textContent = promoCache.expiresAt ? ("⏳ صالح إلى غاية: " + promoCache.expiresAt) : "";
+        updatePromoNotice();
+      }
+
+      function updatePromoNotice() {
+        const notice = document.getElementById("promoSelectedNotice");
+        if (notice) notice.classList.toggle("hidden", !(selectedPromoForBooking && isPromoValid()));
       }
 
       async function loadStoreFromCloud(silent) {
@@ -1365,9 +1080,7 @@
             const res = await fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_BIN_ID) + "/latest?t=" + Date.now(), {
               method: "GET",
               cache: "no-store",
-              headers: {
-                "X-Master-Key": JSONBIN_API_KEY
-              }
+              headers: { "X-Master-Key": JSONBIN_API_KEY }
             });
             if (!res.ok) throw new Error("HTTP " + res.status);
             const json = await res.json();
@@ -1375,386 +1088,107 @@
             clientsCache = (Array.isArray(record.clients) ? record.clients : []).map(normalizeClient).filter(Boolean);
             requestsCache = (Array.isArray(record.requests) ? record.requests : []).map(normalizeRequest).filter(Boolean);
             bookingsCache = (Array.isArray(record.bookings) ? record.bookings : []).map(normalizeBooking).filter(Boolean);
-            writeLocalStore(clientsCache, requestsCache, bookingsCache);
-            return {
-              clients: clientsCache.slice(),
-              requests: requestsCache.slice(),
-              bookings: bookingsCache.slice()
-            };
+            promoCache = Object.assign({}, promoCache, record.promo || {});
+            writeLocalStore(clientsCache, requestsCache, bookingsCache, promoCache);
+            renderPromoBanner();
+            return { clients: clientsCache.slice(), requests: requestsCache.slice(), bookings: bookingsCache.slice(), promo: promoCache };
           } catch (err) {
-            console.error("loadStoreFromCloud attempt " + attempt + ":", err);
-            if (attempt < 3) {
-              await waitMs(400 * attempt);
-            }
+            if (attempt < 3) await waitMs(400 * attempt);
           }
         }
-
         const local = readLocalStore();
-        if (local && (local.clients.length || local.requests.length || local.bookings.length)) {
+        if (local) {
           clientsCache = local.clients.slice();
           requestsCache = local.requests.slice();
           bookingsCache = local.bookings.slice();
-          return {
-            clients: clientsCache.slice(),
-            requests: requestsCache.slice(),
-            bookings: bookingsCache.slice()
-          };
+          promoCache = Object.assign({}, promoCache, local.promo || {});
+          renderPromoBanner();
+          return local;
         }
-
-        if (!silent) {
-          showToast("ما نجمناش نجيبو البيانات، عاود جرّب");
-        }
-        return {
-          clients: clientsCache.slice(),
-          requests: requestsCache.slice(),
-          bookings: bookingsCache.slice()
-        };
+        if (!silent) showToast("ما نجمناش نجيبو البيانات، عاود جرّب");
+        return { clients: clientsCache.slice(), requests: requestsCache.slice(), bookings: bookingsCache.slice(), promo: promoCache };
       }
 
-      async function saveStoreToCloud(nextClients, nextRequests, nextBookings) {
+      async function saveStoreToCloud(nextClients, nextRequests, nextBookings, nextPromo) {
         const cList = nextClients !== undefined ? nextClients : clientsCache;
         const rList = nextRequests !== undefined ? nextRequests : requestsCache;
         const bList = nextBookings !== undefined ? nextBookings : bookingsCache;
+        const pObj = nextPromo !== undefined ? nextPromo : promoCache;
 
         for (let attempt = 1; attempt <= 3; attempt++) {
           try {
             const res = await fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_BIN_ID), {
               method: "PUT",
               cache: "no-store",
-              headers: {
-                "Content-Type": "application/json",
-                "X-Master-Key": JSONBIN_API_KEY
-              },
-              body: JSON.stringify({
-                clients: cList,
-                requests: rList,
-                bookings: bList
-              })
+              headers: { "Content-Type": "application/json", "X-Master-Key": JSONBIN_API_KEY },
+              body: JSON.stringify({ clients: cList, requests: rList, bookings: bList, promo: pObj })
             });
             if (!res.ok) throw new Error("HTTP " + res.status);
             clientsCache = cList.slice();
             requestsCache = rList.slice();
             bookingsCache = bList.slice();
-            writeLocalStore(clientsCache, requestsCache, bookingsCache);
+            promoCache = Object.assign({}, pObj);
+            writeLocalStore(clientsCache, requestsCache, bookingsCache, promoCache);
+            renderPromoBanner();
             return true;
           } catch (err) {
-            console.error("saveStoreToCloud attempt " + attempt + ":", err);
-            if (attempt < 3) {
-              await waitMs(450 * attempt);
-            }
+            if (attempt < 3) await waitMs(450 * attempt);
           }
         }
-
-        if (navigator.onLine === false) {
-          showToast("ما فماش إنترنت، تثبّت في الكونيكسيون وعاود");
-        } else {
-          showToast("صارت مشكلة مؤقتة في التسجيل، عاود جرّب بعد ثواني");
-        }
+        showToast(navigator.onLine === false ? "ما فماش إنترنت" : "صارت مشكلة مؤقتة في التسجيل");
         return false;
       }
 
-      async function fetchClientById(clientId) {
-        if (!clientId) return null;
-        const store = await loadStoreFromCloud(true);
-        const found = store.clients.find(function (c) { return c.id === clientId; });
-        if (found) return found;
-
-        const local = readLocalStore();
-        if (local) {
-          const localMatch = local.clients.find(function (c) { return c.id === clientId; });
-          if (localMatch) {
-            purgeClientFromLocalStore(clientId);
-          }
-        }
-        return null;
-      }
-
-      async function insertClientDb(client) {
-        const store = await loadStoreFromCloud(true);
-        const existingByPhone = store.clients.find(function (c) {
-          return normalizePhone(c.phone) === normalizePhone(client.phone);
-        });
-        if (existingByPhone) {
-          return { existing: existingByPhone };
-        }
-
-        const nextClients = [client].concat(store.clients);
-        const ok = await saveStoreToCloud(nextClients, store.requests, store.bookings);
-        return ok ? { created: client } : null;
-      }
-
-      async function updateClientDb(client) {
-        const store = await loadStoreFromCloud(true);
-        const nextClients = store.clients.map(function (c) {
-          return c.id === client.id ? client : c;
-        });
-        const ok = await saveStoreToCloud(nextClients, store.requests, store.bookings);
-        return ok ? client : null;
-      }
-
-      async function deleteClientDb(clientId) {
-        const store = await loadStoreFromCloud(true);
-        const nextClients = store.clients.filter(function (c) { return c.id !== clientId; });
-        const nextRequests = store.requests.filter(function (r) { return r.clientId !== clientId; });
-        const nextBookings = store.bookings.filter(function (b) { return b.clientId !== clientId; });
-        const ok = await saveStoreToCloud(nextClients, nextRequests, nextBookings);
-        if (ok) {
-          purgeClientFromLocalStore(clientId);
-        }
-        return ok;
-      }
-
-      async function fetchRequests() {
-        const store = await loadStoreFromCloud(true);
-        return store.requests;
-      }
-
-      async function insertRequestDb(reqObj) {
-        const store = await loadStoreFromCloud(true);
-        const nextRequests = [reqObj].concat(store.requests);
-        const ok = await saveStoreToCloud(store.clients, nextRequests, store.bookings);
-        return ok ? reqObj : null;
-      }
-
-      async function deleteRequestDb(reqId) {
-        const store = await loadStoreFromCloud(true);
-        const nextRequests = store.requests.filter(function (r) { return r.id !== reqId; });
-        return await saveStoreToCloud(store.clients, nextRequests, store.bookings);
-      }
-
-      async function reserveClientSlot(client, dateKey, timeSlot) {
-        if (!client || isBookingBusy) return false;
-        const allowedDates = getAllowedBookableDates();
-        if (!allowedDates.includes(dateKey) || !DAILY_TIME_SLOTS.includes(timeSlot)) {
-          showToast("الموعد هذا غير متاح!");
-          return false;
-        }
-        if (isSlotUnavailableToday(dateKey, timeSlot)) {
-          showToast("الموعد تعدّى، اختار وقت آخر");
-          draftSlotSelection = null;
-          renderClientBookingSection(client);
-          return false;
-        }
-        if (isVipOnlySlot(timeSlot) && !isVipClient(client)) {
-          showToast("الوقت 21:40 خاص بأصحاب بطاقة VIP فقط 👑");
-          return false;
-        }
-
-        isBookingBusy = true;
-        renderClientBookingSection(client);
-        try {
-          const store = await loadStoreFromCloud(true);
-          const alreadyBooked = store.bookings.find(function (b) {
-            return b.dateKey === dateKey && b.timeSlot === timeSlot;
-          });
-
-          if (alreadyBooked) {
-            showToast("الوقت هذا تسكّر توّة! اختار ساعة أخرى");
-            draftSlotSelection = null;
-            renderClientBookingSection(client);
-            return false;
-          }
-
-          const cleanedBookings = store.bookings.filter(function (b) {
-            return !(b.clientId === client.id && allowedDates.includes(b.dateKey));
-          });
-
-          const newBooking = {
-            id: "bk_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
-            dateKey: dateKey,
-            timeSlot: timeSlot,
-            clientId: client.id,
-            clientName: client.name,
-            clientPhone: client.phone,
-            blockedByAdmin: false,
-            createdAt: new Date().toISOString()
-          };
-
-          const nextBookings = cleanedBookings.concat([newBooking]);
-          const ok = await saveStoreToCloud(store.clients, store.requests, nextBookings);
-          if (ok) {
-            draftSlotSelection = null;
-            const monNote = isMondayDateKey(dateKey) ? " • الاثنين راحة: " + MONDAY_SURCHARGE_TEXT : "";
-            showToast("تم تأكيد موعدك " + formatBookingDateLabel(dateKey) + " الساعة " + timeSlot + " (آخر حضور " + getCutoffTime(timeSlot) + ")" + monNote + " ✅");
-            renderClientBookingSection(client);
-          }
-          return ok;
-        } finally {
-          isBookingBusy = false;
-          renderClientBookingSection(client);
-        }
-      }
-
-      async function cancelClientActiveBooking(client) {
-        if (!client || isBookingBusy) return false;
-        isBookingBusy = true;
-        renderClientBookingSection(client);
-        try {
-          const store = await loadStoreFromCloud(true);
-          const allowedDates = getAllowedBookableDates();
-          const nextBookings = store.bookings.filter(function (b) {
-            return !(b.clientId === client.id && allowedDates.includes(b.dateKey));
-          });
-          const ok = await saveStoreToCloud(store.clients, store.requests, nextBookings);
-          if (ok) {
-            showToast("تم إلغاء الموعد وتفتح الوقت من جديد ✅");
-            renderClientBookingSection(client);
-          }
-          return ok;
-        } finally {
-          isBookingBusy = false;
-          renderClientBookingSection(client);
-        }
-      }
-
-      async function adminToggleSlotBlock(dateKey, timeSlot) {
-        const store = await loadStoreFromCloud(true);
-        const existing = store.bookings.find(function (b) {
-          return b.dateKey === dateKey && b.timeSlot === timeSlot;
-        });
-
-        let nextBookings;
-        if (existing) {
-          nextBookings = store.bookings.filter(function (b) { return b.id !== existing.id; });
-          const ok = await saveStoreToCloud(store.clients, store.requests, nextBookings);
-          if (ok) {
-            showToast("تم فتح الساعة " + timeSlot + " من جديد ✅");
-            renderAdminLists();
-          }
-        } else {
-          const blockObj = {
-            id: "blk_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
-            dateKey: dateKey,
-            timeSlot: timeSlot,
-            clientId: null,
-            clientName: "محجوز من الحجّام",
-            clientPhone: "",
-            blockedByAdmin: true,
-            createdAt: new Date().toISOString()
-          };
-          nextBookings = store.bookings.concat([blockObj]);
-          const ok = await saveStoreToCloud(store.clients, store.requests, nextBookings);
-          if (ok) {
-            showToast("تم تسكير الساعة " + timeSlot + " ✅");
-            renderAdminLists();
-          }
-        }
+      function normalizePhone(phone) { return (phone || "").replace(/[^\d]/g, ""); }
+      function toWhatsAppPhone(phone) {
+        const clean = normalizePhone(phone);
+        if (!clean) return "";
+        return clean.startsWith("216") ? clean : "216" + clean;
       }
 
       function formatDateAr(isoStr) {
         if (!isoStr) return "—";
         const d = new Date(isoStr);
-        if (Number.isNaN(d.getTime())) return "—";
-        return d.toLocaleDateString("ar-TN", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric"
-        });
+        return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("ar-TN", { day: "2-digit", month: "2-digit", year: "numeric" });
       }
 
       function formatTimeAr(isoStr) {
         if (!isoStr) return "";
         const d = new Date(isoStr);
-        if (Number.isNaN(d.getTime())) return "";
-        return d.toLocaleTimeString("ar-TN", {
-          hour: "2-digit",
-          minute: "2-digit"
-        });
+        return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("ar-TN", { hour: "2-digit", minute: "2-digit" });
       }
 
-      function getClientIdFromUrl() {
+      function cleanUrlQuery() {
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        } catch (err) {}
+      }
+
+      function getLegacyIdFromUrl() {
         try {
           const params = new URLSearchParams(window.location.search);
-          return params.get("client");
-        } catch (err) {
-          return null;
-        }
+          return params.get("id") || params.get("client");
+        } catch (err) { return null; }
       }
 
       function hasAdminParamInUrl() {
         try {
           const params = new URLSearchParams(window.location.search);
           return params.get("admin") === "1" || params.get("barber") === "1";
-        } catch (err) {
-          return false;
-        }
+        } catch (err) { return false; }
       }
 
       function isAdminPageActive() {
-        try {
-          return window.sessionStorage.getItem(ADMIN_PAGE_KEY) === "1";
-        } catch (err) {
-          return false;
-        }
+        try { return window.sessionStorage.getItem(ADMIN_PAGE_KEY) === "1"; } catch (err) { return false; }
       }
 
       function setAdminPageState(enabled) {
         try {
-          if (enabled) {
-            window.sessionStorage.setItem(ADMIN_PAGE_KEY, "1");
-          } else {
-            window.sessionStorage.removeItem(ADMIN_PAGE_KEY);
-          }
+          if (enabled) window.sessionStorage.setItem(ADMIN_PAGE_KEY, "1");
+          else window.sessionStorage.removeItem(ADMIN_PAGE_KEY);
         } catch (err) {}
-        try {
-          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-            const url = new URL(window.location.href);
-            if (enabled) {
-              url.searchParams.delete("client");
-              url.searchParams.set("admin", "1");
-            } else {
-              url.searchParams.delete("admin");
-              url.searchParams.delete("barber");
-            }
-            window.history.replaceState({}, "", url.toString());
-          }
-        } catch (err) {}
-      }
-
-      function buildBarberUrl() {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.delete("client");
-          url.searchParams.set("admin", "1");
-          return url.toString();
-        } catch (err) {
-          return "?admin=1";
-        }
-      }
-
-      function buildClientUrl(clientId) {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.delete("admin");
-          url.searchParams.delete("barber");
-          url.searchParams.set("client", clientId);
-          return url.toString();
-        } catch (err) {
-          return "?client=" + encodeURIComponent(clientId);
-        }
-      }
-
-      function normalizePhone(phone) {
-        return (phone || "").replace(/[^\d]/g, "");
-      }
-
-      function toWhatsAppPhone(phone) {
-        const clean = normalizePhone(phone);
-        if (!clean) return "";
-        if (clean.startsWith("216")) return clean;
-        return "216" + clean;
-      }
-
-      function copyToClipboard(text, msg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(msg || "تم النسخ ✅");
-          }).catch(function () {
-            prompt("انسخ الرابط:", text);
-          });
-        } else {
-          prompt("انسخ الرابط:", text);
-        }
       }
 
       function openPinPrompt() {
@@ -1763,10 +1197,7 @@
         if (adminSection) adminSection.classList.add("hidden");
         pinSection.classList.remove("hidden");
         const pinInputEl = document.getElementById("pinInput");
-        if (pinInputEl) {
-          pinInputEl.value = "";
-          pinInputEl.focus();
-        }
+        if (pinInputEl) { pinInputEl.value = ""; pinInputEl.focus(); }
       }
 
       async function openStandaloneAdminPage() {
@@ -1778,9 +1209,8 @@
         if (pinSection) pinSection.classList.add("hidden");
         if (adminSection) adminSection.classList.remove("hidden");
         setAdminPageState(true);
-        const barberLinkEl = document.getElementById("barberPermanentLink");
-        if (barberLinkEl) barberLinkEl.textContent = buildBarberUrl();
         await loadStoreFromCloud(true);
+        syncPromoForm();
         renderAdminLists();
       }
 
@@ -1790,24 +1220,38 @@
         if (adminSection) adminSection.classList.add("hidden");
         if (mainHeader) mainHeader.classList.remove("hidden");
         setAdminPageState(false);
-        await renderClientView(getClientIdFromUrl());
+        const savedId = window.localStorage.getItem(CLIENT_SESSION_KEY);
+        const client = savedId ? clientsCache.find(function (c) { return c.id === savedId; }) : null;
+        renderClientObject(client || null);
       }
 
-      async function addClient(name, phone, countToday) {
+      function syncPromoForm() {
+        document.getElementById("adminPromoTitle").value = promoCache.title || "";
+        document.getElementById("adminPromoText").value = promoCache.text || "";
+        document.getElementById("adminPromoBadge").value = promoCache.badge || "PROMO";
+        document.getElementById("adminPromoExpiry").value = promoCache.expiresAt || "";
+        document.getElementById("adminPromoActive").checked = Boolean(promoCache.active);
+      }
+
+      async function addClient(name, phone, password, countToday) {
         const cleanName = (name || "").trim();
         const cleanPhone = normalizePhone(phone);
+        const cleanPass = String(password || "").trim();
         if (!cleanName || !cleanPhone) {
           showToast("دخّل الاسم ورقم التليفون!");
           return null;
         }
+        const store = await loadStoreFromCloud(true);
+        const existingByPhone = store.clients.find(function (c) { return normalizePhone(c.phone) === cleanPhone; });
+        if (existingByPhone) return { existing: existingByPhone };
 
         const nowIso = new Date().toISOString();
         const initialStamps = countToday ? 1 : 0;
-
         const newClient = {
           id: "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
           name: cleanName,
           phone: cleanPhone,
+          password: cleanPass,
           stamps: initialStamps,
           totalVisits: initialStamps,
           freeGiven: 0,
@@ -1815,143 +1259,62 @@
           visitsHistory: countToday ? [nowIso] : [],
           createdAt: nowIso
         };
-
-        return await insertClientDb(newClient);
-      }
-
-      function renderQr(text) {
-        const canvas = document.getElementById("qrCanvas");
-        const img = document.getElementById("qrImgFallback");
-        if (!canvas) return;
-
-        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-          canvas.style.display = "block";
-          if (img) img.style.display = "none";
-          window.QRCode.toCanvas(canvas, text, {
-            width: 160,
-            margin: 1,
-            color: {
-              dark: "#09090b",
-              light: "#ffffff"
-            }
-          }, function (err) {
-            if (err) {
-              canvas.style.display = "none";
-              if (img) {
-                img.style.display = "block";
-                img.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(text);
-              }
-            }
-          });
-        } else {
-          canvas.style.display = "none";
-          if (img) {
-            img.style.display = "block";
-            img.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(text);
-          }
-        }
+        const ok = await saveStoreToCloud([newClient].concat(store.clients), store.requests, store.bookings, store.promo);
+        return ok ? { created: newClient } : null;
       }
 
       function renderTopPersonalAppointment(client) {
         const topBox = document.getElementById("topPersonalAppointmentBox");
-        const topTitle = document.getElementById("topPersonalAppointmentTitle");
-        const topBadge = document.getElementById("topPersonalAppointmentBadge");
-        const topSub = document.getElementById("topPersonalAppointmentSub");
-        if (!topBox || !topTitle || !topBadge || !topSub || !client) return;
+        if (!topBox || !client) return;
+        const d0 = getDateKeyByOffset(0), d1 = getDateKeyByOffset(1), d2 = getDateKeyByOffset(2);
+        const mine = (bookingsCache || []).filter(function (b) {
+          return !b.blockedByAdmin && b.clientId === client.id && (b.dateKey === d0 || b.dateKey === d1 || b.dateKey === d2);
+        }).sort(function (a, b) { return (a.dateKey + "" + a.timeSlot).localeCompare(b.dateKey + "" + b.timeSlot); });
 
-        const todayKey = getDateKeyByOffset(0);
-        const d1Key = getDateKeyByOffset(1);
-        const d2Key = getDateKeyByOffset(2);
+        const primary = mine.find(function (b) { return b.dateKey === d0; }) || mine[0];
+        if (!primary) { topBox.classList.add("hidden"); return; }
 
-        const myPersonalBookings = (bookingsCache || []).filter(function (b) {
-          return !b.blockedByAdmin &&
-            b.clientId === client.id &&
-            (b.dateKey === todayKey || b.dateKey === d1Key || b.dateKey === d2Key);
-        }).sort(function (a, b) {
-          return (a.dateKey + "" + a.timeSlot).localeCompare(b.dateKey + "" + b.timeSlot);
-        });
-
-        const todayBooking = myPersonalBookings.find(function (b) { return b.dateKey === todayKey; });
-        const primaryBooking = todayBooking || myPersonalBookings[0];
-
-        if (!primaryBooking) {
-          topBox.classList.add("hidden");
-          return;
-        }
-
-        const isToday = primaryBooking.dateKey === todayKey;
-        const cutoff = getCutoffTime(primaryBooking.timeSlot);
-        const isMonBooking = isMondayDateKey(primaryBooking.dateKey);
-        const monPart = isMonBooking ? " • " + MONDAY_SURCHARGE_TEXT : "";
-
+        const isToday = primary.dateKey === d0;
+        const cutoff = getCutoffTime(primary.timeSlot);
+        const isMon = isMondayDateKey(primary.dateKey);
         topBox.classList.remove("hidden");
-        topBadge.textContent = isToday ? "اليوم ✂️" : formatBookingDateLabel(primaryBooking.dateKey);
-        topTitle.textContent = isToday
-          ? "📅 موعدك اليوم: الساعة " + primaryBooking.timeSlot + monPart
-          : "📅 موعدك القادم: " + formatBookingDateLabel(primaryBooking.dateKey) + " — " + primaryBooking.timeSlot + monPart;
-
-        let subText = isMonBooking
+        document.getElementById("topPersonalAppointmentBadge").textContent = isToday ? "اليوم ✂️" : formatBookingDateLabel(primary.dateKey);
+        document.getElementById("topPersonalAppointmentTitle").textContent = isToday
+          ? "📅 موعدك اليوم: الساعة " + primary.timeSlot + (isMon ? " • " + MONDAY_SURCHARGE_TEXT : "")
+          : "📅 موعدك القادم: " + formatBookingDateLabel(primary.dateKey) + " — " + primary.timeSlot + (isMon ? " • " + MONDAY_SURCHARGE_TEXT : "");
+        document.getElementById("topPersonalAppointmentSub").textContent = isMon
           ? "الاثنين يوم راحة (" + MONDAY_SURCHARGE_TEXT + ") — وأقصى تأخير مسموح 10 دقائق (آخر حضور " + cutoff + ")"
           : "آخر أجل للحضور (+10 دق): " + cutoff;
-        if (todayBooking && myPersonalBookings.length > 1) {
-          const nextBk = myPersonalBookings.find(function (b) { return b.id !== todayBooking.id; });
-          if (nextBk) {
-            subText += " • وعندك موعد آخر: " + formatBookingDateLabel(nextBk.dateKey) + " (" + nextBk.timeSlot + ")";
-          }
-        }
-        topSub.textContent = subText;
       }
 
       function renderClientBookingSection(client) {
         if (!client) return;
-
         renderTopPersonalAppointment(client);
+        updatePromoNotice();
 
         const vip = isVipClient(client);
-        const day0 = getDayInfo(0);
-        const day1 = getDayInfo(1);
-        const day2 = getDayInfo(2);
-        const dayBtn0 = document.getElementById("dayBtn0");
-        const dayBtn1 = document.getElementById("dayBtn1");
-        const dayBtn2 = document.getElementById("dayBtn2");
-
-        if (dayBtn0) {
-          dayBtn0.classList.toggle("active", selectedClientDayOffset === 0);
-          const mon0 = isMondayDateKey(day0.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
-          dayBtn0.innerHTML = "<span>" + day0.label + mon0 + "</span><span class='slot-sub'>" + day0.shortDate + "</span>";
-        }
-        if (dayBtn1) {
-          dayBtn1.classList.toggle("active", selectedClientDayOffset === 1);
-          const mon1 = isMondayDateKey(day1.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
-          dayBtn1.innerHTML = "<span>" + day1.label + mon1 + "</span><span class='slot-sub'>" + day1.shortDate + "</span>";
-        }
-        if (dayBtn2) {
-          dayBtn2.classList.toggle("active", selectedClientDayOffset === 2);
-          const mon2 = isMondayDateKey(day2.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
-          dayBtn2.innerHTML = "<span>" + day2.label + mon2 + "</span><span class='slot-sub'>" + day2.shortDate + "</span>";
-        }
+        [0, 1, 2].forEach(function (offset) {
+          const btn = document.getElementById("dayBtn" + offset);
+          if (!btn) return;
+          const info = getDayInfo(offset);
+          btn.classList.toggle("active", selectedClientDayOffset === offset);
+          const mon = isMondayDateKey(info.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          btn.innerHTML = "<span>" + info.label + mon + "</span><span class='slot-sub'>" + info.shortDate + "</span>";
+        });
 
         const activeList = getActiveBookableBookings(bookingsCache);
         const myBooking = activeList.find(function (b) { return b.clientId === client.id; });
         const myBox = document.getElementById("myActiveBookingBox");
-        const myText = document.getElementById("myActiveBookingText");
-        const myGrace = document.getElementById("myActiveBookingGrace");
-        const cancelBtn = document.getElementById("cancelMyBookingBtn");
-
-        if (myBox && myText) {
+        if (myBox) {
           if (myBooking) {
             myBox.classList.remove("hidden");
-            const bkMonText = isMondayDateKey(myBooking.dateKey) ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
-            myText.textContent = "✅ موعدك المؤكد: " + formatBookingDateLabel(myBooking.dateKey) + " — " + myBooking.timeSlot + bkMonText;
-            if (myGrace) {
-              myGrace.textContent = getGracePolicyText(myBooking.timeSlot, myBooking.dateKey);
-            }
+            const bkMon = isMondayDateKey(myBooking.dateKey) ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
+            const promoTag = myBooking.promoApplied ? " • ✨ PROMO" : "";
+            document.getElementById("myActiveBookingText").textContent = "✅ موعدك المؤكد: " + formatBookingDateLabel(myBooking.dateKey) + " — " + myBooking.timeSlot + bkMon + promoTag;
+            document.getElementById("myActiveBookingGrace").textContent = getGracePolicyText(myBooking.timeSlot, myBooking.dateKey);
           } else {
             myBox.classList.add("hidden");
           }
-        }
-        if (cancelBtn) {
-          cancelBtn.disabled = isBookingBusy;
         }
 
         const selectedDay = getDayInfo(selectedClientDayOffset);
@@ -1962,95 +1325,59 @@
           mondayNoticeEl.classList.toggle("hidden", !monText);
         }
 
-        if (draftSlotSelection && draftSlotSelection.dateKey !== selectedDay.dateKey) {
-          draftSlotSelection = null;
-        }
+        if (draftSlotSelection && draftSlotSelection.dateKey !== selectedDay.dateKey) draftSlotSelection = null;
 
         const slotsGrid = document.getElementById("clientSlotsGrid");
-        if (!slotsGrid) return;
         slotsGrid.innerHTML = "";
-
         DAILY_TIME_SLOTS.forEach(function (slot) {
           const vipOnly = isVipOnlySlot(slot);
           const vipLocked = vipOnly && !vip;
-          const booking = activeList.find(function (b) {
-            return b.dateKey === selectedDay.dateKey && b.timeSlot === slot;
-          });
-
+          const booking = activeList.find(function (b) { return b.dateKey === selectedDay.dateKey && b.timeSlot === slot; });
           const isMine = booking && booking.clientId === client.id;
           const isTaken = Boolean(booking) && !isMine;
-          const isPassedOrTooSoon = !isMine && !isTaken && isSlotUnavailableToday(selectedDay.dateKey, slot);
-          const isDraftSelected = !isTaken && !isMine && !isPassedOrTooSoon && !vipLocked && draftSlotSelection &&
-            draftSlotSelection.dateKey === selectedDay.dateKey &&
-            draftSlotSelection.timeSlot === slot;
+          const isPassed = !isMine && !isTaken && isSlotUnavailableToday(selectedDay.dateKey, slot);
+          const isSelected = !isTaken && !isMine && !isPassed && !vipLocked && draftSlotSelection &&
+            draftSlotSelection.dateKey === selectedDay.dateKey && draftSlotSelection.timeSlot === slot;
 
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "slot-btn" +
-            (isMine ? " mine" :
-              (isTaken ? " booked" :
-                (isPassedOrTooSoon ? " passed" :
-                  (vipLocked ? " vip-locked" :
-                    (isDraftSelected ? " selected" : (vipOnly ? " vip-slot" : ""))))));
-          btn.disabled = isTaken || isMine || isPassedOrTooSoon || vipLocked || isBookingBusy;
+          btn.className = "slot-btn" + (isMine ? " mine" : (isTaken ? " booked" : (isPassed ? " passed" : (vipLocked ? " vip-locked" : (isSelected ? " selected" : (vipOnly ? " vip-slot" : ""))))));
+          btn.disabled = isTaken || isMine || isPassed || vipLocked || isBookingBusy;
 
           let subText = "متاح";
           if (isMine) subText = "موعدك ✅";
           else if (isTaken) subText = "محجوز 🔒";
-          else if (isPassedOrTooSoon) subText = "الموعد تعدّى";
+          else if (isPassed) subText = "الموعد تعدّى";
           else if (vipLocked) subText = "VIP فقط 👑";
-          else if (isDraftSelected) subText = "مختار";
+          else if (isSelected) subText = "مختار";
           else if (vipOnly) subText = "VIP 👑";
 
           btn.innerHTML = "<span>" + slot + "</span><span class='slot-sub'>" + subText + "</span>";
-
-          if (!isTaken && !isMine && !isPassedOrTooSoon && !vipLocked) {
+          if (!isTaken && !isMine && !isPassed && !vipLocked) {
             btn.addEventListener("click", function () {
-              if (draftSlotSelection &&
-                draftSlotSelection.dateKey === selectedDay.dateKey &&
-                draftSlotSelection.timeSlot === slot) {
-                draftSlotSelection = null;
-              } else {
-                draftSlotSelection = { dateKey: selectedDay.dateKey, timeSlot: slot };
-              }
+              draftSlotSelection = (draftSlotSelection && draftSlotSelection.timeSlot === slot) ? null : { dateKey: selectedDay.dateKey, timeSlot: slot };
               renderClientBookingSection(client);
             });
           }
-
           slotsGrid.appendChild(btn);
         });
 
         const draftSummaryEl = document.getElementById("draftSelectionSummary");
         const draftGraceEl = document.getElementById("draftGracePreview");
         const confirmBtn = document.getElementById("confirmDraftBookingBtn");
-
-        const validDraft = draftSlotSelection &&
-          draftSlotSelection.dateKey === selectedDay.dateKey &&
-          !isSlotUnavailableToday(draftSlotSelection.dateKey, draftSlotSelection.timeSlot) &&
-          !(isVipOnlySlot(draftSlotSelection.timeSlot) && !vip) &&
-          !activeList.some(function (b) {
-            return b.dateKey === draftSlotSelection.dateKey && b.timeSlot === draftSlotSelection.timeSlot;
-          });
-
-        if (!validDraft) {
-          draftSlotSelection = null;
-        }
-
-        if (draftSummaryEl && draftGraceEl && confirmBtn) {
-          if (draftSlotSelection) {
-            const selMonNote = isMondayDateKey(draftSlotSelection.dateKey) ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
-            draftSummaryEl.textContent = "الاختيار الحالي: " + formatBookingDateLabel(draftSlotSelection.dateKey) + " — الساعة " + draftSlotSelection.timeSlot + selMonNote;
-            draftGraceEl.textContent = getGracePolicyText(draftSlotSelection.timeSlot, draftSlotSelection.dateKey);
-            confirmBtn.disabled = isBookingBusy;
-            confirmBtn.textContent = isBookingBusy ? "جاري تأكيد الموعد..." : "تأكيد الموعد (" + draftSlotSelection.timeSlot + ")";
-          } else {
-            draftSummaryEl.textContent = "اختار ساعة من الفوق ثم انزل على زر تأكيد الموعد اللوطة.";
-            draftGraceEl.textContent = isMondayDateKey(selectedDay.dateKey)
-              ? getMondayPairedWithGraceText(selectedDay.dateKey)
-              : "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
-            confirmBtn.disabled = true;
-            confirmBtn.textContent = "تأكيد الموعد";
-          }
+        if (draftSlotSelection) {
+          const selMon = isMondayDateKey(draftSlotSelection.dateKey) ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
+          draftSummaryEl.textContent = "الاختيار الحالي: " + formatBookingDateLabel(draftSlotSelection.dateKey) + " — الساعة " + draftSlotSelection.timeSlot + selMon;
+          draftGraceEl.textContent = getGracePolicyText(draftSlotSelection.timeSlot, draftSlotSelection.dateKey);
+          confirmBtn.disabled = isBookingBusy;
+          confirmBtn.textContent = isBookingBusy ? "جاري تأكيد الموعد..." : "تأكيد الموعد (" + draftSlotSelection.timeSlot + ")";
+        } else {
+          draftSummaryEl.textContent = "اختار ساعة من الفوق ثم انزل على زر تأكيد الموعد اللوطة.";
+          draftGraceEl.textContent = isMondayDateKey(selectedDay.dateKey)
+            ? getMondayPairedWithGraceText(selectedDay.dateKey)
+            : "ملاحظة: عندك الحق في 10 دقائق تأخير كحد أقصى بعد تأكيد الموعد (مثال: 11:00 -> أقصى حضور 11:10).";
+          confirmBtn.disabled = true;
+          confirmBtn.textContent = "تأكيد الموعد";
         }
       }
 
@@ -2058,21 +1385,18 @@
         if (!client) {
           currentClientObj = null;
           draftSlotSelection = null;
+          try { window.localStorage.removeItem(CLIENT_SESSION_KEY); } catch (err) {}
           clientCardSection.classList.remove("vip-card");
           registerSection.classList.remove("hidden");
           clientCardSection.classList.add("hidden");
           return;
         }
-
-        if (!currentClientObj || currentClientObj.id !== client.id) {
-          draftSlotSelection = null;
-        }
         currentClientObj = client;
+        try { window.localStorage.setItem(CLIENT_SESSION_KEY, client.id); } catch (err) {}
+
         const vip = isVipClient(client);
         clientCardSection.classList.toggle("vip-card", vip);
-        const vipBadgeEl = document.getElementById("clientVipBadge");
-        if (vipBadgeEl) vipBadgeEl.classList.toggle("hidden", !vip);
-
+        document.getElementById("clientVipBadge").classList.toggle("hidden", !vip);
         registerSection.classList.add("hidden");
         clientCardSection.classList.remove("hidden");
 
@@ -2081,820 +1405,465 @@
         document.getElementById("lastVisitText").textContent = "آخر زيارة: " + formatDateAr(client.lastVisit);
         document.getElementById("progressText").textContent = "التقدم: " + client.stamps + " / 7";
 
-        const freeBanner = document.getElementById("freeCutBanner");
         const isFreeReady = client.stamps >= 7;
-        freeBanner.classList.toggle("hidden", !isFreeReady);
+        document.getElementById("freeCutBanner").classList.toggle("hidden", !isFreeReady);
 
         const reqBtn = document.getElementById("requestStampBtn");
-        if (reqBtn) {
-          if (isFreeReady) {
-            reqBtn.className = "btn-ok btn-full";
-            reqBtn.textContent = "مبروك! اطلب الحجامة الثامنة المجانية (بلاش)";
-          } else {
-            reqBtn.className = "btn-gold btn-full";
-            reqBtn.textContent = isTodayMonday()
-              ? "صيّي حجامة (الاثنين " + MONDAY_SURCHARGE_TEXT + ") — اطلب نقطتك (+1)"
-              : "صيّي حجامة — اطلب نقطتك (+1)";
-          }
-        }
-
-        const reqStatusEl = document.getElementById("requestStatusText");
-        if (reqStatusEl && !reqStatusEl.textContent) {
-          reqStatusEl.textContent = isTodayMonday()
-            ? "⚠️ الاثنين يوم راحة: حجامة الاثنين بـ " + MONDAY_SURCHARGE_TEXT + " — وأقصى تأخير مسموح 10 دقائق."
-            : "";
-        }
+        reqBtn.className = (isFreeReady ? "btn-ok" : "btn-gold") + " btn-full";
+        reqBtn.textContent = isFreeReady
+          ? "مبروك! اطلب الحجامة الثامنة المجانية (بلاش)"
+          : (isTodayMonday() ? "صيّي حجامة (الاثنين " + MONDAY_SURCHARGE_TEXT + ") — اطلب نقطتك (+1)" : "صيّي حجامة — اطلب نقطتك (+1)");
 
         const grid = document.getElementById("stampsGrid");
         grid.innerHTML = "";
-
         for (let i = 1; i <= 7; i++) {
           const div = document.createElement("div");
           div.className = "stamp" + (i <= client.stamps ? " done" : "");
           div.innerHTML = "<span>" + (i <= client.stamps ? "✂️" : "○") + "</span><span>حجامة " + i + "</span>";
           grid.appendChild(div);
         }
-
         const freeDiv = document.createElement("div");
         freeDiv.className = "stamp " + (isFreeReady ? "free-ready" : "free-slot");
         freeDiv.innerHTML = "<span>👑</span><span>8 بلاش</span>";
         grid.appendChild(freeDiv);
 
         renderClientBookingSection(client);
-
-        const permanentUrl = buildClientUrl(client.id);
-        document.getElementById("clientPermanentLink").textContent = permanentUrl;
-
-        const waPhone = toWhatsAppPhone(client.phone);
-        const waMsg = "رابط بطاقتك الدائم في SIO & STYLE (" + client.stamps + "/7): " + permanentUrl;
-        document.getElementById("waClientLinkBtn").href = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
-
-        renderQr(permanentUrl);
       }
 
-      async function renderClientView(clientId) {
-        const client = clientId ? await fetchClientById(clientId) : null;
-        renderClientObject(client || null);
-      }
+      async function reserveClientSlot(client, dateKey, timeSlot) {
+        if (!client || isBookingBusy) return;
+        if (!getAllowedBookableDates().includes(dateKey) || !DAILY_TIME_SLOTS.includes(timeSlot)) return showToast("الموعد غير متاح!");
+        if (isSlotUnavailableToday(dateKey, timeSlot)) return showToast("الموعد تعدّى، اختار وقت آخر");
+        if (isVipOnlySlot(timeSlot) && !isVipClient(client)) return showToast("الوقت 21:40 خاص بـ VIP فقط 👑");
 
-      window.handleRegisterClick = async function () {
-        if (isRegisterBusy) return;
-        const regBtn = document.getElementById("submitRegBtn");
-        const nameVal = document.getElementById("regName").value;
-        const phoneVal = document.getElementById("regPhone").value;
-
-        isRegisterBusy = true;
-        if (regBtn) {
-          regBtn.disabled = true;
-          regBtn.textContent = "جاري التسجيل...";
-        }
-
+        isBookingBusy = true;
+        renderClientBookingSection(client);
         try {
-          const result = await addClient(nameVal, phoneVal, false);
-          if (!result) return;
-
-          const targetClient = result.existing || result.created;
-          if (!targetClient) return;
-
-          try {
-            if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-              const nextUrl = buildClientUrl(targetClient.id);
-              window.history.replaceState({}, "", nextUrl);
-            }
-          } catch (err) {}
-
-          if (result.existing) {
-            showToast("الرقم هذا مسجّل مسبقاً — حلّينا بطاقتك ✅");
-          } else {
-            showToast("مرحبا بيك! هذا رابط بطاقتك الدائم ✅");
+          const store = await loadStoreFromCloud(true);
+          if (store.bookings.some(function (b) { return b.dateKey === dateKey && b.timeSlot === timeSlot; })) {
+            showToast("الوقت هذا تسكّر توّة!");
+            draftSlotSelection = null;
+            return;
           }
-          renderClientObject(targetClient);
+          const allowedDates = getAllowedBookableDates();
+          const cleaned = store.bookings.filter(function (b) { return !(b.clientId === client.id && allowedDates.includes(b.dateKey)); });
+          const promoApplied = Boolean(selectedPromoForBooking && isPromoValid());
+          const newBooking = {
+            id: "bk_" + Date.now().toString(36),
+            dateKey: dateKey,
+            timeSlot: timeSlot,
+            clientId: client.id,
+            clientName: client.name,
+            clientPhone: client.phone,
+            blockedByAdmin: false,
+            promoApplied: promoApplied,
+            promoBadge: promoApplied ? (promoCache.badge || "PROMO") : "",
+            createdAt: new Date().toISOString()
+          };
+          const ok = await saveStoreToCloud(store.clients, store.requests, cleaned.concat([newBooking]), store.promo);
+          if (ok) {
+            draftSlotSelection = null;
+            selectedPromoForBooking = false;
+            showToast("تم تأكيد موعدك " + formatBookingDateLabel(dateKey) + " الساعة " + timeSlot + " ✅");
+          }
         } finally {
-          isRegisterBusy = false;
-          if (regBtn) {
-            regBtn.disabled = false;
-            regBtn.textContent = "إنشاء بطاقتي";
+          isBookingBusy = false;
+          renderClientBookingSection(client);
+        }
+      }
+
+      async function cancelClientActiveBooking(client) {
+        if (!client || isBookingBusy) return;
+        isBookingBusy = true;
+        try {
+          const store = await loadStoreFromCloud(true);
+          const allowedDates = getAllowedBookableDates();
+          const nextBookings = store.bookings.filter(function (b) { return !(b.clientId === client.id && allowedDates.includes(b.dateKey)); });
+          if (await saveStoreToCloud(store.clients, store.requests, nextBookings, store.promo)) {
+            showToast("تم إلغاء الموعد ✅");
           }
-        }
-      };
-
-      document.getElementById("dayBtn0").addEventListener("click", function () {
-        selectedClientDayOffset = 0;
-        draftSlotSelection = null;
-        if (currentClientObj) renderClientBookingSection(currentClientObj);
-      });
-
-      document.getElementById("dayBtn1").addEventListener("click", function () {
-        selectedClientDayOffset = 1;
-        draftSlotSelection = null;
-        if (currentClientObj) renderClientBookingSection(currentClientObj);
-      });
-
-      document.getElementById("dayBtn2").addEventListener("click", function () {
-        selectedClientDayOffset = 2;
-        draftSlotSelection = null;
-        if (currentClientObj) renderClientBookingSection(currentClientObj);
-      });
-
-      document.getElementById("confirmDraftBookingBtn").addEventListener("click", function () {
-        if (!currentClientObj || !draftSlotSelection || isBookingBusy) return;
-        reserveClientSlot(currentClientObj, draftSlotSelection.dateKey, draftSlotSelection.timeSlot);
-      });
-
-      document.getElementById("cancelMyBookingBtn").addEventListener("click", function () {
-        if (currentClientObj) cancelClientActiveBooking(currentClientObj);
-      });
-
-      document.getElementById("adminDayBtn0").addEventListener("click", function () {
-        selectedAdminDayOffset = 0;
-        renderAdminLists();
-      });
-
-      document.getElementById("adminDayBtn1").addEventListener("click", function () {
-        selectedAdminDayOffset = 1;
-        renderAdminLists();
-      });
-
-      document.getElementById("adminDayBtn2").addEventListener("click", function () {
-        selectedAdminDayOffset = 2;
-        renderAdminLists();
-      });
-
-      document.getElementById("copyBarberLinkBtn").addEventListener("click", function () {
-        copyToClipboard(buildBarberUrl(), "تم نسخ رابط صفحة الحجّام ✅");
-      });
-
-      document.getElementById("copyClientLinkBtn").addEventListener("click", function () {
-        if (!currentClientObj) return;
-        copyToClipboard(buildClientUrl(currentClientObj.id), "تم نسخ رابط البطاقة الدائم ✅");
-      });
-
-      document.getElementById("requestStampBtn").addEventListener("click", async function () {
-        if (!currentClientObj) return;
-        const freshClient = await fetchClientById(currentClientObj.id);
-        const c = freshClient || currentClientObj;
-        const requests = await fetchRequests();
-
-        const alreadyPending = requests.some(function (r) {
-          return r.clientId === c.id && r.status === "pending";
-        });
-
-        if (alreadyPending) {
-          document.getElementById("requestStatusText").textContent =
-            "طلبك راهو موجود في صفحة الحجّام ويستنى في التأكيد.";
-          showToast("طلبك راهو مسجّل في صفحة الحجّام ✅");
-          return;
-        }
-
-        const isFreeReq = c.stamps >= 7;
-        const nowIso = new Date().toISOString();
-        const reqObj = {
-          id: "req_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
-          clientId: c.id,
-          clientName: c.name,
-          clientPhone: c.phone,
-          currentStamps: c.stamps,
-          type: isFreeReq ? "free_cut" : "stamp",
-          status: "pending",
-          createdAt: nowIso
-        };
-
-        const savedReq = await insertRequestDb(reqObj);
-        if (!savedReq) return;
-
-        const monSuffix = !isFreeReq && isTodayMonday() ? " (الاثنين راحة: " + MONDAY_SURCHARGE_TEXT + " — وأقصى تأخير 10 دق)" : "";
-        document.getElementById("requestStatusText").textContent = isFreeReq
-          ? "تم إرسال طلب الحجامة الثامنة المجانية لصفحة الحجّام! كي يدخل الحجّام يقبلهولك."
-          : "تم إرسال طلب النقطة (+1) لصفحة الحجّام!" + monSuffix + " كي يدخل الحجّام يقبلهولك.";
-        showToast(isFreeReq ? "وصل طلب الحجامة المجانية لصفحة الحجّام ✅" : "وصل طلب النقطة (+1) لصفحة الحجّام ✅");
-        updateRequestBadge();
-      });
-
-      function updateRequestBadge() {
-        const pendingCount = requestsCache.filter(function (r) {
-          return r.status === "pending";
-        }).length;
-        const badgeEl = document.getElementById("reqCountBadge");
-        if (badgeEl) {
-          badgeEl.textContent = "(" + pendingCount + ")";
-        }
-
-        const activeBookingsCount = getAdminVisibleBookings(bookingsCache).filter(function (b) {
-          return !b.blockedByAdmin;
-        }).length;
-        const bkBadgeEl = document.getElementById("bookingsCountBadge");
-        if (bkBadgeEl) {
-          bkBadgeEl.textContent = "(" + activeBookingsCount + ")";
+        } finally {
+          isBookingBusy = false;
+          renderClientBookingSection(client);
         }
       }
 
-      async function addStampToClient(clientId) {
-        let c = clientsCache.find(function (item) { return item.id === clientId; });
-        if (!c) {
-          c = await fetchClientById(clientId);
-        }
-        if (!c) return null;
-
-        const nowIso = new Date().toISOString();
-        const updated = Object.assign({}, c);
-        if (updated.stamps < 7) {
-          updated.stamps += 1;
-        }
-        updated.totalVisits = (updated.totalVisits || 0) + 1;
-        updated.lastVisit = nowIso;
-        updated.visitsHistory = (updated.visitsHistory || []).concat([nowIso]);
-
-        const saved = await updateClientDb(updated);
-        if (saved && currentClientObj && currentClientObj.id === clientId) {
-          renderClientObject(saved);
-        }
-        return saved;
-      }
-
-      async function removeStampFromClient(clientId) {
-        let c = clientsCache.find(function (item) { return item.id === clientId; });
-        if (!c) {
-          c = await fetchClientById(clientId);
-        }
-        if (!c) return null;
-
-        const currentStamps = Number(c.stamps || 0);
-        const currentVisits = Number(c.totalVisits || 0);
-        const history = Array.isArray(c.visitsHistory) ? c.visitsHistory.slice() : [];
-
-        if (currentStamps <= 0 && currentVisits <= 0 && history.length === 0) {
-          showToast("ما عندوش ختمات باش تنقص (-1)");
-          return null;
-        }
-
-        if (history.length > 0) {
-          history.pop();
-        }
-
-        const nextStamps = Math.max(0, currentStamps - 1);
-        const nextTotalVisits = Math.max(0, currentVisits - 1);
-        const nextLastVisit = history.length > 0 ? history[history.length - 1] : null;
-
-        const updated = Object.assign({}, c, {
-          stamps: nextStamps,
-          totalVisits: nextTotalVisits,
-          lastVisit: nextLastVisit,
-          visitsHistory: history
-        });
-
-        const saved = await updateClientDb(updated);
-        if (saved && currentClientObj && currentClientObj.id === clientId) {
-          renderClientObject(saved);
-        }
-        return saved;
-      }
-
-      async function acceptStampRequest(reqId) {
-        const reqItem = requestsCache.find(function (r) { return r.id === reqId; });
-        if (!reqItem) return;
-
-        if (reqItem.type === "free_cut") {
-          await redeemFreeCut(reqItem.clientId);
-          await deleteRequestDb(reqId);
-          renderAdminLists();
-          return;
-        }
-
-        const updatedClient = await addStampToClient(reqItem.clientId);
-        await deleteRequestDb(reqId);
-
-        if (updatedClient) {
-          showToast("تم قبول الطلب وإضافة (+1) لـ " + updatedClient.name + " (" + updatedClient.stamps + "/7) ✅");
-        } else {
-          showToast("تم قبول الطلب ✅");
-        }
-
-        renderAdminLists();
-      }
-
-      async function rejectStampRequest(reqId) {
-        await deleteRequestDb(reqId);
-        showToast("تم رفض الطلب");
-        renderAdminLists();
-      }
-
-      async function redeemFreeCut(clientId) {
-        let c = clientsCache.find(function (item) { return item.id === clientId; });
-        if (!c) {
-          c = await fetchClientById(clientId);
-        }
-        if (!c) return;
-
-        const nowIso = new Date().toISOString();
-        const updated = Object.assign({}, c, {
-          stamps: 0,
-          freeGiven: (c.freeGiven || 0) + 1,
-          lastVisit: nowIso,
-          visitsHistory: (c.visitsHistory || []).concat([nowIso])
-        });
-
-        const saved = await updateClientDb(updated);
-        if (saved) {
-          showToast("تم احتساب الحجامة الثامنة المجانية لـ " + saved.name + " 🎉");
-          renderAdminLists();
-          if (currentClientObj && currentClientObj.id === clientId) {
-            renderClientObject(saved);
-          }
-        }
-      }
-
-      async function deleteClient(clientId) {
-        const ok = await deleteClientDb(clientId);
-        if (ok) {
-          showToast("تم حذف الحريف ونسخته المحلية ✅");
+      async function adminToggleSlotBlock(dateKey, timeSlot) {
+        const store = await loadStoreFromCloud(true);
+        const existing = store.bookings.find(function (b) { return b.dateKey === dateKey && b.timeSlot === timeSlot; });
+        const nextBookings = existing
+          ? store.bookings.filter(function (b) { return b.id !== existing.id; })
+          : store.bookings.concat([{
+              id: "blk_" + Date.now().toString(36),
+              dateKey: dateKey, timeSlot: timeSlot, clientId: null,
+              clientName: "محجوز من الحجّام", clientPhone: "", blockedByAdmin: true, createdAt: new Date().toISOString()
+            }]);
+        if (await saveStoreToCloud(store.clients, store.requests, nextBookings, store.promo)) {
+          showToast(existing ? "تم فتح الوقت ✅" : "تم تسكير الوقت ✅");
           renderAdminLists();
         }
       }
 
       function renderAdminBookingsTab() {
-        const day0 = getDayInfo(0);
-        const day1 = getDayInfo(1);
-        const day2 = getDayInfo(2);
-        const adminDayBtn0 = document.getElementById("adminDayBtn0");
-        const adminDayBtn1 = document.getElementById("adminDayBtn1");
-        const adminDayBtn2 = document.getElementById("adminDayBtn2");
-
         const activeList = getAdminVisibleBookings(bookingsCache);
-        const day0Count = activeList.filter(function (b) { return b.dateKey === day0.dateKey && !b.blockedByAdmin; }).length;
-        const day1Count = activeList.filter(function (b) { return b.dateKey === day1.dateKey && !b.blockedByAdmin; }).length;
-        const day2Count = activeList.filter(function (b) { return b.dateKey === day2.dateKey && !b.blockedByAdmin; }).length;
-
-        if (adminDayBtn0) {
-          adminDayBtn0.classList.toggle("active", selectedAdminDayOffset === 0);
-          const mon0 = isMondayDateKey(day0.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
-          adminDayBtn0.innerHTML = "<span>" + day0.label + " (" + day0Count + " حجز)" + mon0 + "</span><span class='slot-sub'>" + day0.shortDate + "</span>";
-        }
-        if (adminDayBtn1) {
-          adminDayBtn1.classList.toggle("active", selectedAdminDayOffset === 1);
-          const mon1 = isMondayDateKey(day1.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
-          adminDayBtn1.innerHTML = "<span>" + day1.label + " (" + day1Count + " حجز)" + mon1 + "</span><span class='slot-sub'>" + day1.shortDate + "</span>";
-        }
-        if (adminDayBtn2) {
-          adminDayBtn2.classList.toggle("active", selectedAdminDayOffset === 2);
-          const mon2 = isMondayDateKey(day2.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
-          adminDayBtn2.innerHTML = "<span>" + day2.label + " (" + day2Count + " حجز)" + mon2 + "</span><span class='slot-sub'>" + day2.shortDate + "</span>";
-        }
+        [0, 1, 2].forEach(function (offset) {
+          const btn = document.getElementById("adminDayBtn" + offset);
+          if (!btn) return;
+          const info = getDayInfo(offset);
+          const count = activeList.filter(function (b) { return b.dateKey === info.dateKey && !b.blockedByAdmin; }).length;
+          btn.classList.toggle("active", selectedAdminDayOffset === offset);
+          const mon = isMondayDateKey(info.dateKey) ? " • " + MONDAY_SURCHARGE_TEXT : "";
+          btn.innerHTML = "<span>" + info.label + " (" + count + " حجز)" + mon + "</span><span class='slot-sub'>" + info.shortDate + "</span>";
+        });
 
         const selectedDay = getDayInfo(selectedAdminDayOffset);
-        const adminMondayNoticeEl = document.getElementById("adminMondayNotice");
-        if (adminMondayNoticeEl) {
-          const monNotice = getMondayPairedWithGraceText(selectedDay.dateKey);
-          adminMondayNoticeEl.textContent = monNotice;
-          adminMondayNoticeEl.classList.toggle("hidden", !monNotice);
-        }
+        const monNoticeEl = document.getElementById("adminMondayNotice");
+        const monText = getMondayPairedWithGraceText(selectedDay.dateKey);
+        monNoticeEl.textContent = monText;
+        monNoticeEl.classList.toggle("hidden", !monText);
 
         const container = document.getElementById("adminSlotsList");
-        if (!container) return;
         container.innerHTML = "";
-
         const isMon = isMondayDateKey(selectedDay.dateKey);
 
         DAILY_TIME_SLOTS.forEach(function (slot) {
           const cutoff = getCutoffTime(slot);
-          const vipOnly = isVipOnlySlot(slot);
-          const isPassedOrTooSoon = isSlotUnavailableToday(selectedDay.dateKey, slot);
-          const booking = activeList.find(function (b) {
-            return b.dateKey === selectedDay.dateKey && b.timeSlot === slot;
-          });
-          const linkedClient = booking && booking.clientId
-            ? clientsCache.find(function (c) { return c.id === booking.clientId; })
-            : null;
+          const booking = activeList.find(function (b) { return b.dateKey === selectedDay.dateKey && b.timeSlot === slot; });
+          const linkedClient = booking && booking.clientId ? clientsCache.find(function (c) { return c.id === booking.clientId; }) : null;
           const vip = linkedClient ? isVipClient(linkedClient) : false;
 
           const box = document.createElement("div");
           box.className = "client-item" + (vip ? " vip-item" : "");
-
           const top = document.createElement("div");
           top.className = "client-top";
 
-          const leftInfo = document.createElement("div");
-          leftInfo.style.display = "flex";
-          leftInfo.style.alignItems = "center";
-          leftInfo.style.gap = "8px";
-          leftInfo.style.flexWrap = "wrap";
+          const left = document.createElement("div");
+          left.style.display = "flex"; left.style.alignItems = "center"; left.style.gap = "8px"; left.style.flexWrap = "wrap";
+          left.innerHTML = "<span class='badge' style='direction:ltr;'>🕒 " + slot + " (max " + cutoff + ")</span>" +
+            (isMon ? "<span class='vip-badge'>" + MONDAY_SURCHARGE_TEXT + "</span>" : "") +
+            (isVipOnlySlot(slot) ? "<span class='vip-badge'>VIP فقط</span>" : "") +
+            "<strong>" + (!booking ? "متاح للحجز" : (booking.blockedByAdmin ? "🔒 مسكّر من الحجّام" : booking.clientName)) + "</strong>" +
+            (booking && booking.promoApplied ? "<span class='badge'>PROMO</span>" : "") +
+            (vip ? "<span class='vip-badge'>👑 VIP</span>" : "");
+          top.appendChild(left);
 
-          const timeTag = document.createElement("span");
-          timeTag.className = "badge";
-          timeTag.style.direction = "ltr";
-          timeTag.textContent = "🕒 " + slot + " (max " + cutoff + ")";
-          leftInfo.appendChild(timeTag);
-
-          if (isMon) {
-            const monTag = document.createElement("span");
-            monTag.className = "vip-badge";
-            monTag.textContent = MONDAY_SURCHARGE_TEXT;
-            leftInfo.appendChild(monTag);
-          }
-
-          if (vipOnly) {
-            const vipSlotTag = document.createElement("span");
-            vipSlotTag.className = "vip-badge";
-            vipSlotTag.textContent = "VIP فقط";
-            leftInfo.appendChild(vipSlotTag);
-          }
-
-          const titleEl = document.createElement("strong");
-          if (!booking) {
-            titleEl.textContent = isPassedOrTooSoon ? "الموعد تعدّى" : "متاح للحجز";
-            titleEl.style.color = isPassedOrTooSoon ? "#71717a" : "#a1a1aa";
-          } else if (booking.blockedByAdmin) {
-            titleEl.textContent = "🔒 مسكّر من الحجّام";
-            titleEl.style.color = "#fca5a5";
-          } else {
-            titleEl.textContent = booking.clientName;
-          }
-          leftInfo.appendChild(titleEl);
-
-          if (vip) {
-            const vipTag = document.createElement("span");
-            vipTag.className = "vip-badge";
-            vipTag.textContent = "👑 VIP";
-            leftInfo.appendChild(vipTag);
-          }
-
-          top.appendChild(leftInfo);
-
-          const actionsWrap = document.createElement("div");
-          actionsWrap.style.display = "flex";
-          actionsWrap.style.gap = "6px";
-          actionsWrap.style.flexWrap = "wrap";
-
+          const actions = document.createElement("div");
+          actions.style.display = "flex"; actions.style.gap = "6px";
           if (booking && !booking.blockedByAdmin && booking.clientPhone) {
-            const waPhone = toWhatsAppPhone(booking.clientPhone);
-            const priceWa = isMon ? " (" + MONDAY_SURCHARGE_TEXT + ")" : "";
-            const waMsg = "مرحبا " + booking.clientName + "، نذكّروك بموعدك في SIO & STYLE " + formatBookingDateLabel(booking.dateKey) + " الساعة " + slot + " (أقصى تأخير 10 دق — آخر حضور " + cutoff + ")" + priceWa + " ✂️👑";
-            const waBtn = document.createElement("a");
-            waBtn.className = "btn btn-sm";
-            waBtn.target = "_blank";
-            waBtn.rel = "noopener";
-            waBtn.href = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
-            waBtn.textContent = "واتساب";
-            actionsWrap.appendChild(waBtn);
+            const wa = document.createElement("a");
+            wa.className = "btn btn-sm"; wa.target = "_blank"; wa.rel = "noopener";
+            wa.href = "https://wa.me/" + toWhatsAppPhone(booking.clientPhone) + "?text=" + encodeURIComponent("مرحبا " + booking.clientName + "، نذكّروك بموعدك في SIO & STYLE " + formatBookingDateLabel(booking.dateKey) + " الساعة " + slot + " (آخر حضور " + cutoff + ") ✂️👑");
+            wa.textContent = "واتساب";
+            actions.appendChild(wa);
           }
-
           const toggleBtn = document.createElement("button");
           toggleBtn.type = "button";
           toggleBtn.className = "btn-sm " + (booking ? "btn-danger" : "btn-gold");
           toggleBtn.textContent = booking ? (booking.blockedByAdmin ? "فتح الوقت" : "إلغاء الموعد") : "تسكير الوقت";
-          toggleBtn.addEventListener("click", function () {
-            adminToggleSlotBlock(selectedDay.dateKey, slot);
-          });
-          actionsWrap.appendChild(toggleBtn);
-
-          top.appendChild(actionsWrap);
+          toggleBtn.addEventListener("click", function () { adminToggleSlotBlock(selectedDay.dateKey, slot); });
+          actions.appendChild(toggleBtn);
+          top.appendChild(actions);
           box.appendChild(top);
 
           const meta = document.createElement("div");
           meta.className = "muted";
-          if (booking && !booking.blockedByAdmin && booking.clientPhone) {
-            meta.textContent = "📞 " + booking.clientPhone + " • آخر حضور: " + cutoff + (isMon ? " • " + MONDAY_SURCHARGE_TEXT : "") + (linkedClient ? " • البطاقة: " + linkedClient.stamps + "/7" : "");
-          } else {
-            meta.textContent = "مهلة تأخير قصوى: +10 دقائق (آخر حضور " + cutoff + ")" + (isMon ? " • " + MONDAY_SURCHARGE_TEXT : "");
-          }
+          meta.textContent = (booking && !booking.blockedByAdmin && booking.clientPhone)
+            ? "📞 " + booking.clientPhone + " • آخر حضور: " + cutoff + (linkedClient ? " • البطاقة: " + linkedClient.stamps + "/7" : "")
+            : "مهلة تأخير قصوى: +10 دقائق (آخر حضور " + cutoff + ")";
           box.appendChild(meta);
-
           container.appendChild(box);
         });
       }
 
       function renderAdminLists() {
-        updateRequestBadge();
+        const pendingRequests = requestsCache.filter(function (r) { return r.status === "pending"; });
+        document.getElementById("reqCountBadge").textContent = "(" + pendingRequests.length + ")";
+        document.getElementById("bookingsCountBadge").textContent = "(" + getAdminVisibleBookings(bookingsCache).filter(function (b) { return !b.blockedByAdmin; }).length + ")";
+
         renderAdminBookingsTab();
 
         const reqListEl = document.getElementById("requestsList");
-        reqListEl.innerHTML = "";
-        const pendingRequests = requestsCache.filter(function (r) {
-          return r.status === "pending";
+        reqListEl.innerHTML = pendingRequests.length ? "" : '<div class="client-item"><p class="muted">ما فما حتى طلب في الانتظار.</p></div>';
+        pendingRequests.forEach(function (r) {
+          const isFreeReq = r.type === "free_cut";
+          const box = document.createElement("div");
+          box.className = "client-item";
+          box.innerHTML = "<div class='client-top'><strong>" + r.clientName + "</strong><span class='badge'>" + (isFreeReq ? "طلب 8 مجانية" : "طلب +1 (" + r.currentStamps + "/7)") + "</span></div><div class='muted' style='margin-bottom:8px;'>📞 " + r.clientPhone + " • " + formatTimeAr(r.createdAt) + "</div>";
+          const btns = document.createElement("div");
+          btns.className = "btn-row-2";
+          const okBtn = document.createElement("button");
+          okBtn.type = "button"; okBtn.className = "btn-ok"; okBtn.textContent = isFreeReq ? "تأكيد 8 بلاش" : "نقبل (+1)";
+          okBtn.addEventListener("click", async function () {
+            const store = await loadStoreFromCloud(true);
+            const nextClients = store.clients.map(function (c) {
+              if (c.id !== r.clientId) return c;
+              const nowIso = new Date().toISOString();
+              return isFreeReq
+                ? Object.assign({}, c, { stamps: 0, freeGiven: (c.freeGiven || 0) + 1, lastVisit: nowIso, visitsHistory: (c.visitsHistory || []).concat([nowIso]) })
+                : Object.assign({}, c, { stamps: Math.min(7, (c.stamps || 0) + 1), totalVisits: (c.totalVisits || 0) + 1, lastVisit: nowIso, visitsHistory: (c.visitsHistory || []).concat([nowIso]) });
+            });
+            const nextReqs = store.requests.filter(function (x) { return x.id !== r.id; });
+            await saveStoreToCloud(nextClients, nextReqs, store.bookings, store.promo);
+            showToast("تم قبول الطلب ✅");
+            renderAdminLists();
+          });
+          const noBtn = document.createElement("button");
+          noBtn.type = "button"; noBtn.className = "btn-danger"; noBtn.textContent = "رفض";
+          noBtn.addEventListener("click", async function () {
+            const store = await loadStoreFromCloud(true);
+            await saveStoreToCloud(store.clients, store.requests.filter(function (x) { return x.id !== r.id; }), store.bookings, store.promo);
+            showToast("تم رفض الطلب");
+            renderAdminLists();
+          });
+          btns.appendChild(okBtn); btns.appendChild(noBtn);
+          box.appendChild(btns);
+          reqListEl.appendChild(box);
         });
 
-        if (!pendingRequests.length) {
-          reqListEl.innerHTML = '<div class="client-item"><p class="muted">ما فما حتى طلب نقطة (+1) في الانتظار حالياً.</p></div>';
-        } else {
-          pendingRequests.forEach(function (r) {
-            const isFreeReq = r.type === "free_cut";
-            const box = document.createElement("div");
-            box.className = "client-item";
-
-            const top = document.createElement("div");
-            top.className = "client-top";
-            const strong = document.createElement("strong");
-            strong.textContent = r.clientName;
-            const badge = document.createElement("span");
-            badge.className = "badge";
-            badge.textContent = isFreeReq ? "طلب 8 مجانية" : "طلب +1 (" + r.currentStamps + "/7)";
-            top.appendChild(strong);
-            top.appendChild(badge);
-
-            const meta = document.createElement("div");
-            meta.className = "muted";
-            meta.style.marginBottom = "8px";
-            meta.textContent = "📞 " + r.clientPhone + " • الوقت: " + formatTimeAr(r.createdAt);
-
-            const btns = document.createElement("div");
-            btns.className = "btn-row-2";
-
-            const acceptBtn = document.createElement("button");
-            acceptBtn.type = "button";
-            acceptBtn.className = "btn-ok";
-            acceptBtn.textContent = isFreeReq ? "تأكيد 8 بلاش" : "نقبل (+1)";
-            acceptBtn.addEventListener("click", function () { acceptStampRequest(r.id); });
-
-            const rejectBtn = document.createElement("button");
-            rejectBtn.type = "button";
-            rejectBtn.className = "btn-danger";
-            rejectBtn.textContent = "رفض";
-            rejectBtn.addEventListener("click", function () { rejectStampRequest(r.id); });
-
-            btns.appendChild(acceptBtn);
-            btns.appendChild(rejectBtn);
-
-            box.appendChild(top);
-            box.appendChild(meta);
-            box.appendChild(btns);
-            reqListEl.appendChild(box);
-          });
-        }
-
-        const clients = clientsCache.slice();
         const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-        const filtered = clients.filter(function (c) {
-          return c.name.toLowerCase().includes(q) || c.phone.includes(q);
-        });
-
+        const filtered = clientsCache.filter(function (c) { return c.name.toLowerCase().includes(q) || c.phone.includes(q); });
         const listEl = document.getElementById("clientsList");
-        listEl.innerHTML = "";
+        listEl.innerHTML = filtered.length ? "" : '<div class="client-item"><p class="muted">ما فما حتى حريف.</p></div>';
+        filtered.forEach(function (c) {
+          const vip = isVipClient(c);
+          const item = document.createElement("div");
+          item.className = "client-item" + (vip ? " vip-item" : "");
+          item.innerHTML = "<div class='client-top'><strong>" + c.name + "</strong><div class='title-badges'>" + (vip ? "<span class='vip-badge'>👑 VIP</span>" : "") + "<span class='badge'>" + c.stamps + "/7 (" + (c.totalVisits || 0) + " زيارة)</span></div></div><div class='muted' style='margin-bottom:8px;'>📞 " + c.phone + " • " + (c.password ? "مُفعّل بكلمة سر" : "بانتظار كلمة السر") + "</div>";
 
-        if (!filtered.length) {
-          listEl.innerHTML = '<div class="client-item"><p class="muted">ما فما حتى حريف مسجّل توّة. انزل على زر إضافة حريف تجريبي ولا زيد حريف من تبويب جديد.</p></div>';
-        } else {
-          filtered.forEach(function (c) {
-            const vip = isVipClient(c);
-            const item = document.createElement("div");
-            item.className = "client-item" + (vip ? " vip-item" : "");
-            const readyFree = c.stamps >= 7;
-            const permanentUrl = buildClientUrl(c.id);
+          const btns = document.createElement("div");
+          btns.className = "btn-row-4";
 
-            const top = document.createElement("div");
-            top.className = "client-top";
-            const strong = document.createElement("strong");
-            strong.textContent = c.name;
-
-            const badgesWrap = document.createElement("div");
-            badgesWrap.className = "title-badges";
-            if (vip) {
-              const vipTag = document.createElement("span");
-              vipTag.className = "vip-badge";
-              vipTag.textContent = "👑 VIP";
-              badgesWrap.appendChild(vipTag);
-            }
-            const badge = document.createElement("span");
-            badge.className = "badge";
-            badge.textContent = c.stamps + " / 7 (" + (c.totalVisits || 0) + " زيارة)";
-            badgesWrap.appendChild(badge);
-
-            top.appendChild(strong);
-            top.appendChild(badgesWrap);
-
-            const meta = document.createElement("div");
-            meta.className = "muted";
-            meta.style.marginBottom = "8px";
-            meta.textContent = "📞 " + c.phone + " • آخر زيارة: " + formatDateAr(c.lastVisit);
-
-            const btns = document.createElement("div");
-            btns.className = "btn-row-4";
-
-            const stampBtn = document.createElement("button");
-            stampBtn.type = "button";
-            stampBtn.className = "btn-gold";
-            stampBtn.textContent = "+1 ختمة";
-            stampBtn.addEventListener("click", async function () {
-              const updated = await addStampToClient(c.id);
-              if (updated) {
-                showToast("تمت إضافة ختمة (+1) لـ " + updated.name + " (" + updated.stamps + "/7)");
-              }
-              renderAdminLists();
+          const addBtn = document.createElement("button");
+          addBtn.type = "button"; addBtn.className = "btn-gold"; addBtn.textContent = "+1 ختمة";
+          addBtn.addEventListener("click", async function () {
+            const store = await loadStoreFromCloud(true);
+            const nowIso = new Date().toISOString();
+            const nextClients = store.clients.map(function (x) {
+              return x.id === c.id ? Object.assign({}, x, { stamps: Math.min(7, (x.stamps || 0) + 1), totalVisits: (x.totalVisits || 0) + 1, lastVisit: nowIso, visitsHistory: (x.visitsHistory || []).concat([nowIso]) }) : x;
             });
-
-            const minusBtn = document.createElement("button");
-            minusBtn.type = "button";
-            minusBtn.textContent = "-1 ختمة";
-            minusBtn.addEventListener("click", async function () {
-              const updated = await removeStampFromClient(c.id);
-              if (updated) {
-                showToast("تم إنقاص ختمة (-1) لـ " + updated.name + " (" + updated.stamps + "/7)");
-              }
-              renderAdminLists();
-            });
-
-            const freeBtn = document.createElement("button");
-            freeBtn.type = "button";
-            if (readyFree) freeBtn.className = "btn-ok";
-            freeBtn.textContent = "8 مجانية";
-            freeBtn.addEventListener("click", function () { redeemFreeCut(c.id); });
-
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "btn-danger";
-            delBtn.textContent = "حذف";
-            delBtn.addEventListener("click", function () { deleteClient(c.id); });
-
-            btns.appendChild(stampBtn);
-            btns.appendChild(minusBtn);
-            btns.appendChild(freeBtn);
-            btns.appendChild(delBtn);
-
-            const waPhone = toWhatsAppPhone(c.phone);
-            const waMsg = "رابط بطاقتك الدائم في SIO & STYLE (" + c.stamps + "/7): " + permanentUrl;
-            const waLink = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
-
-            const shareRow = document.createElement("div");
-            shareRow.className = "btn-row-2";
-
-            const copyBtn = document.createElement("button");
-            copyBtn.type = "button";
-            copyBtn.textContent = "نسخ الرابط الدائم";
-            copyBtn.addEventListener("click", function () {
-              copyToClipboard(permanentUrl, "تم نسخ الرابط الدائم ✅");
-            });
-
-            const waBtn = document.createElement("a");
-            waBtn.className = "btn";
-            waBtn.target = "_blank";
-            waBtn.rel = "noopener";
-            waBtn.href = waLink;
-            waBtn.textContent = "إرسال واتساب";
-
-            shareRow.appendChild(copyBtn);
-            shareRow.appendChild(waBtn);
-
-            item.appendChild(top);
-            item.appendChild(meta);
-            item.appendChild(btns);
-            item.appendChild(shareRow);
-            listEl.appendChild(item);
+            await saveStoreToCloud(nextClients, store.requests, store.bookings, store.promo);
+            renderAdminLists();
           });
-        }
 
-        const remEl = document.getElementById("remindersList");
-        remEl.innerHTML = "";
-        const now = Date.now();
-        const twentyOneDaysMs = INACTIVE_DAYS * 24 * 60 * 60 * 1000;
-        const overdue = clients.filter(function (c) {
-          if (!c.lastVisit) return false;
-          return now - new Date(c.lastVisit).getTime() >= twentyOneDaysMs;
+          const subBtn = document.createElement("button");
+          subBtn.type = "button"; subBtn.textContent = "-1 ختمة";
+          subBtn.addEventListener("click", async function () {
+            const store = await loadStoreFromCloud(true);
+            const nextClients = store.clients.map(function (x) {
+              const hist = (x.visitsHistory || []).slice();
+              if (hist.length) hist.pop();
+              return x.id === c.id ? Object.assign({}, x, { stamps: Math.max(0, (x.stamps || 0) - 1), totalVisits: Math.max(0, (x.totalVisits || 0) - 1), lastVisit: hist.length ? hist[hist.length - 1] : null, visitsHistory: hist }) : x;
+            });
+            await saveStoreToCloud(nextClients, store.requests, store.bookings, store.promo);
+            renderAdminLists();
+          });
+
+          const passBtn = document.createElement("button");
+          passBtn.type = "button"; passBtn.textContent = "كلمة السر";
+          passBtn.addEventListener("click", async function () {
+            const nextPass = prompt("كلمة السر الجديدة لـ " + c.name + ":");
+            if (!nextPass) return;
+            const store = await loadStoreFromCloud(true);
+            const nextClients = store.clients.map(function (x) { return x.id === c.id ? Object.assign({}, x, { password: nextPass.trim() }) : x; });
+            await saveStoreToCloud(nextClients, store.requests, store.bookings, store.promo);
+            showToast("تم تحديث كلمة السر ✅");
+            renderAdminLists();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button"; delBtn.className = "btn-danger"; delBtn.textContent = "حذف";
+          delBtn.addEventListener("click", async function () {
+            const store = await loadStoreFromCloud(true);
+            await saveStoreToCloud(
+              store.clients.filter(function (x) { return x.id !== c.id; }),
+              store.requests.filter(function (x) { return x.clientId !== c.id; }),
+              store.bookings.filter(function (x) { return x.clientId !== c.id; }),
+              store.promo
+            );
+            showToast("تم الحذف ✅");
+            renderAdminLists();
+          });
+
+          btns.appendChild(addBtn); btns.appendChild(subBtn); btns.appendChild(passBtn); btns.appendChild(delBtn);
+          item.appendChild(btns);
+          listEl.appendChild(item);
         });
 
-        if (!overdue.length) {
-          remEl.innerHTML = '<div class="client-item"><p class="muted">حتى حريف ما فات عليه 21 يوم.</p></div>';
-        } else {
-          overdue.forEach(function (c) {
-            const days = Math.floor((now - new Date(c.lastVisit).getTime()) / (24 * 60 * 60 * 1000));
-            const waPhone = toWhatsAppPhone(c.phone);
-            const waMsg =
-              "أهلاً " + c.name + "، توحشناك في SIO & STYLE! فات " + days + " يوم على آخر زيارة متاعك (" + c.stamps + "/7). مرحبا بيك في أي وقت ✂️👑";
-            const waLink = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
-
-            const div = document.createElement("div");
-            div.className = "client-item";
-            div.innerHTML =
-              '<div class="client-top">' +
-                '<strong>' + c.name + '</strong>' +
-                '<span class="badge">' + days + ' يوم</span>' +
-              '</div>' +
-              '<div class="muted" style="margin-bottom: 8px;">📞 ' + c.phone + ' • التقدم: ' + c.stamps + '/7</div>' +
-              '<a class="btn btn-gold" style="width:100%" target="_blank" rel="noopener" href="' + waLink + '">تذكير عبر واتساب</a>';
-            remEl.appendChild(div);
-          });
-        }
+        const now = Date.now(), twentyOneMs = INACTIVE_DAYS * 86400000;
+        const overdue = clientsCache.filter(function (c) { return c.lastVisit && (now - new Date(c.lastVisit).getTime() >= twentyOneMs); });
+        const remEl = document.getElementById("remindersList");
+        remEl.innerHTML = overdue.length ? "" : '<div class="client-item"><p class="muted">حتى حريف ما فات عليه 21 يوم.</p></div>';
+        overdue.forEach(function (c) {
+          const days = Math.floor((now - new Date(c.lastVisit).getTime()) / 86400000);
+          const waMsg = "أهلاً " + c.name + "، توحشناك في SIO & STYLE! فات " + days + " يوم على آخر زيارة (" + c.stamps + "/7) ✂️👑";
+          const div = document.createElement("div");
+          div.className = "client-item";
+          div.innerHTML = "<div class='client-top'><strong>" + c.name + "</strong><span class='badge'>" + days + " يوم</span></div><a class='btn btn-gold' style='width:100%' target='_blank' rel='noopener' href='https://wa.me/" + toWhatsAppPhone(c.phone) + "?text=" + encodeURIComponent(waMsg) + "'>تذكير عبر واتساب</a>";
+          remEl.appendChild(div);
+        });
 
         const nowDate = new Date();
-        const curDay = nowDate.getDate();
-        const curMonth = nowDate.getMonth();
-        const curYear = nowDate.getFullYear();
-
-        let todayVisits = 0;
-        let monthVisits = 0;
-        let allVisits = 0;
-        let freeGiven = 0;
-        let readyFreeCount = 0;
-
-        clients.forEach(function (c) {
+        let todayVisits = 0, monthVisits = 0, allVisits = 0, freeGiven = 0, readyFreeCount = 0;
+        clientsCache.forEach(function (c) {
           allVisits += c.totalVisits || 0;
           freeGiven += c.freeGiven || 0;
-          if ((c.stamps || 0) >= 7) {
-            readyFreeCount += 1;
-          }
+          if ((c.stamps || 0) >= 7) readyFreeCount += 1;
           (c.visitsHistory || []).forEach(function (dt) {
             const d = new Date(dt);
-            if (!Number.isNaN(d.getTime())) {
-              if (d.getMonth() === curMonth && d.getFullYear() === curYear) {
-                monthVisits += 1;
-                if (d.getDate() === curDay) {
-                  todayVisits += 1;
-                }
-              }
+            if (!Number.isNaN(d.getTime()) && d.getMonth() === nowDate.getMonth() && d.getFullYear() === nowDate.getFullYear()) {
+              monthVisits += 1;
+              if (d.getDate() === nowDate.getDate()) todayVisits += 1;
             }
           });
         });
 
-        const avgVisits = clients.length > 0 ? (allVisits / clients.length).toFixed(1) : "0";
-
-        document.getElementById("statTotalClients").textContent = clients.length;
+        document.getElementById("statTotalClients").textContent = clientsCache.length;
         document.getElementById("statMonthVisits").textContent = monthVisits;
         document.getElementById("statTodayVisits").textContent = todayVisits;
         document.getElementById("statAllVisits").textContent = allVisits;
         document.getElementById("statFreeGiven").textContent = freeGiven;
         document.getElementById("statReadyFree").textContent = readyFreeCount;
-        document.getElementById("statAvgVisits").textContent = avgVisits;
+        document.getElementById("statAvgVisits").textContent = clientsCache.length ? (allVisits / clientsCache.length).toFixed(1) : "0";
         document.getElementById("statOverdue21").textContent = overdue.length;
 
+        const top5 = clientsCache.slice().sort(function (a, b) { return (b.totalVisits || 0) - (a.totalVisits || 0); }).slice(0, 5);
         const top5El = document.getElementById("top5ClientsList");
-        top5El.innerHTML = "";
-        const sortedTop5 = clients.slice().sort(function (a, b) {
-          const diff = (b.totalVisits || 0) - (a.totalVisits || 0);
-          if (diff !== 0) return diff;
-          return (b.stamps || 0) - (a.stamps || 0);
-        }).slice(0, 5);
-
-        if (!sortedTop5.length || sortedTop5.every(function (c) { return (c.totalVisits || 0) === 0; })) {
-          top5El.innerHTML = '<p class="muted">ما فماش حجامات مسجّلة باش يطلع Top 5 توّة.</p>';
-        } else {
-          sortedTop5.forEach(function (c, idx) {
-            const row = document.createElement("div");
-            row.className = "top5-row";
-
-            const left = document.createElement("div");
-            left.className = "top5-left";
-
-            const rank = document.createElement("span");
-            rank.className = "rank-pill";
-            rank.textContent = "#" + (idx + 1);
-
-            const info = document.createElement("div");
-            info.style.minWidth = "0";
-
-            const nm = document.createElement("div");
-            nm.className = "top5-name";
-            nm.textContent = c.name;
-
-            const sub = document.createElement("div");
-            sub.className = "top5-sub";
-            sub.textContent = "📞 " + c.phone + " • البطاقة: " + (c.stamps || 0) + "/7";
-
-            info.appendChild(nm);
-            info.appendChild(sub);
-            left.appendChild(rank);
-            left.appendChild(info);
-
-            const right = document.createElement("div");
-            right.className = "top5-right";
-
-            const visitsBadge = document.createElement("span");
-            visitsBadge.className = "badge";
-            visitsBadge.textContent = (c.totalVisits || 0) + " حجامة";
-
-            right.appendChild(visitsBadge);
-            row.appendChild(left);
-            row.appendChild(right);
-            top5El.appendChild(row);
-          });
-        }
+        top5El.innerHTML = top5.length ? "" : '<p class="muted">ما فماش بيانات.</p>';
+        top5.forEach(function (c, idx) {
+          const row = document.createElement("div");
+          row.className = "top5-row";
+          row.innerHTML = "<div class='top5-left'><span class='rank-pill'>#" + (idx + 1) + "</span><div><div class='top5-name'>" + c.name + "</div><div class='top5-sub'>📞 " + c.phone + " • " + (c.stamps || 0) + "/7</div></div></div><span class='badge'>" + (c.totalVisits || 0) + " حجامة</span>";
+          top5El.appendChild(row);
+        });
       }
 
-      document.getElementById("seedSampleBtn").addEventListener("click", async function () {
-        const sample = await addClient("عزيز عميش", "50810090", true);
-        if (sample && sample.created) {
-          showToast("تمت إضافة حريف تجريبي ✅");
-          renderAdminLists();
-        } else if (sample && sample.existing) {
-          showToast("الحريف التجريبي موجود مسبقاً ✅");
+      // Auth & Migration handlers
+      window.handleRegisterClick = async function () {
+        if (isRegisterBusy) return;
+        const passVal = document.getElementById("regPassword").value.trim();
+        if (!passVal) return showToast("اختار كلمة سر باش تحمي بطاقتك!");
+        isRegisterBusy = true;
+        try {
+          const res = await addClient(document.getElementById("regName").value, document.getElementById("regPhone").value, passVal, false);
+          if (!res) return;
+          const target = res.existing || res.created;
+          if (res.existing && !target.password) {
+            pendingMigrationClientId = target.id;
+            document.getElementById("migrationClientLabel").textContent = "الحريف: " + target.name + " (" + target.phone + ")";
+            document.getElementById("migrationModal").classList.remove("hidden");
+            return;
+          }
+          renderClientObject(target);
+          showToast(res.existing ? "الرقم مسجّل — حلّينا بطاقتك ✅" : "مرحبا بيك! تم إنشاء بطاقتك ✅");
+        } finally { isRegisterBusy = false; }
+      };
+
+      document.getElementById("loginBtn").addEventListener("click", function () {
+        const idVal = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+        const passVal = document.getElementById("loginPassword").value.trim();
+        const found = clientsCache.find(function (c) {
+          return (c.phone.toLowerCase() === idVal || c.name.toLowerCase() === idVal) && c.password && c.password === passVal;
+        });
+        if (!found) return showToast("المعطيات أو كلمة السر غير صحيحة!");
+        renderClientObject(found);
+        showToast("أهلاً بيك " + found.name + " ✅");
+      });
+
+      document.getElementById("logoutClientBtn").addEventListener("click", function () {
+        renderClientObject(null);
+        showToast("تم تسجيل الخروج");
+      });
+
+      document.getElementById("showLoginBtn").addEventListener("click", function () {
+        document.getElementById("registerView").classList.add("hidden");
+        document.getElementById("loginView").classList.remove("hidden");
+      });
+      document.getElementById("showRegisterBtn").addEventListener("click", function () {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("registerView").classList.remove("hidden");
+      });
+
+      document.getElementById("bookOfferBtn").addEventListener("click", function () {
+        selectedPromoForBooking = true;
+        updatePromoNotice();
+        if (currentClientObj) document.getElementById("bookingBox").scrollIntoView({ behavior: "smooth" });
+        else {
+          document.getElementById("registerView").classList.add("hidden");
+          document.getElementById("loginView").classList.remove("hidden");
+          registerSection.scrollIntoView({ behavior: "smooth" });
         }
       });
 
+      document.getElementById("saveMigrationPasswordBtn").addEventListener("click", async function () {
+        const pass = document.getElementById("migrationPasswordInput").value.trim();
+        if (!pass || !pendingMigrationClientId) return showToast("أدخل كلمة سر!");
+        const store = await loadStoreFromCloud(true);
+        let updatedClient = null;
+        const nextClients = store.clients.map(function (c) {
+          if (c.id !== pendingMigrationClientId) return c;
+          updatedClient = Object.assign({}, c, { password: pass });
+          return updatedClient;
+        });
+        if (updatedClient && await saveStoreToCloud(nextClients, store.requests, store.bookings, store.promo)) {
+          pendingMigrationClientId = null;
+          document.getElementById("migrationModal").classList.add("hidden");
+          cleanUrlQuery();
+          renderClientObject(updatedClient);
+          showToast("تم حفظ كلمة السر وتنظيف الرابط ✅");
+        }
+      });
+
+      // Bookings & Request handlers
+      [0, 1, 2].forEach(function (offset) {
+        document.getElementById("dayBtn" + offset).addEventListener("click", function () {
+          selectedClientDayOffset = offset; draftSlotSelection = null;
+          if (currentClientObj) renderClientBookingSection(currentClientObj);
+        });
+        document.getElementById("adminDayBtn" + offset).addEventListener("click", function () {
+          selectedAdminDayOffset = offset; renderAdminLists();
+        });
+      });
+
+      document.getElementById("confirmDraftBookingBtn").addEventListener("click", function () {
+        if (currentClientObj && draftSlotSelection) reserveClientSlot(currentClientObj, draftSlotSelection.dateKey, draftSlotSelection.timeSlot);
+      });
+      document.getElementById("cancelMyBookingBtn").addEventListener("click", function () {
+        if (currentClientObj) cancelClientActiveBooking(currentClientObj);
+      });
+
+      document.getElementById("requestStampBtn").addEventListener("click", async function () {
+        if (!currentClientObj) return;
+        const store = await loadStoreFromCloud(true);
+        const c = store.clients.find(function (x) { return x.id === currentClientObj.id; }) || currentClientObj;
+        if (store.requests.some(function (r) { return r.clientId === c.id && r.status === "pending"; })) {
+          return showToast("طلبك راهو مسجّل في صفحة الحجّام ✅");
+        }
+        const reqObj = {
+          id: "req_" + Date.now().toString(36),
+          clientId: c.id, clientName: c.name, clientPhone: c.phone,
+          currentStamps: c.stamps, type: c.stamps >= 7 ? "free_cut" : "stamp",
+          status: "pending", createdAt: new Date().toISOString()
+        };
+        if (await saveStoreToCloud(store.clients, [reqObj].concat(store.requests), store.bookings, store.promo)) {
+          document.getElementById("requestStatusText").textContent = "تم إرسال طلبك لصفحة الحجّام!";
+          showToast("وصل طلبك لصفحة الحجّام ✅");
+        }
+      });
+
+      // Admin handlers
       document.getElementById("logoBtn").addEventListener("click", function () {
         logoTapCount += 1;
         clearTimeout(logoTapTimer);
         logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1400);
-
-        if (logoTapCount >= 5) {
-          logoTapCount = 0;
-          openPinPrompt();
-        }
+        if (logoTapCount >= 5) { logoTapCount = 0; openPinPrompt(); }
       });
-
-      document.getElementById("cancelPinBtn").addEventListener("click", function () {
-        pinSection.classList.add("hidden");
-        document.getElementById("pinInput").value = "";
-      });
+      document.getElementById("openAdminFromAuthBtn").addEventListener("click", openPinPrompt);
+      document.getElementById("openAdminFromLoginBtn").addEventListener("click", openPinPrompt);
+      document.getElementById("cancelPinBtn").addEventListener("click", function () { pinSection.classList.add("hidden"); });
 
       document.getElementById("submitPinBtn").addEventListener("click", async function () {
         const pin = document.getElementById("pinInput").value.trim();
-        if (verifyAdminPin(pin)) {
+        if (await verifyAdminPin(pin)) {
           document.getElementById("pinInput").value = "";
           await openStandaloneAdminPage();
           showToast("أهلاً بيك في فضاء الحجّام ✂️");
@@ -2905,20 +1874,18 @@
 
       document.getElementById("refreshAdminBtn").addEventListener("click", async function () {
         await loadStoreFromCloud(false);
+        syncPromoForm();
         renderAdminLists();
         showToast("تم التحديث ✅");
       });
-
-      document.getElementById("lockAdminBtn").addEventListener("click", async function () {
-        await closeStandaloneAdminPage();
-      });
+      document.getElementById("lockAdminBtn").addEventListener("click", closeStandaloneAdminPage);
 
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
         btn.addEventListener("click", async function () {
           document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
           btn.classList.add("active");
           const tab = btn.dataset.tab;
-          ["bookings", "requests", "clients", "new", "reminders", "stats"].forEach(function (t) {
+          ["promo", "bookings", "requests", "clients", "new", "reminders", "stats"].forEach(function (t) {
             document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
           });
           await loadStoreFromCloud(true);
@@ -2926,75 +1893,98 @@
         });
       });
 
+      document.getElementById("publishPromoBtn").addEventListener("click", async function () {
+        const store = await loadStoreFromCloud(true);
+        const nextPromo = {
+          active: document.getElementById("adminPromoActive").checked,
+          title: document.getElementById("adminPromoTitle").value.trim() || "عرض خاص للحرفاء 🔥",
+          text: document.getElementById("adminPromoText").value.trim(),
+          badge: document.getElementById("adminPromoBadge").value.trim() || "PROMO",
+          expiresAt: document.getElementById("adminPromoExpiry").value
+        };
+        if (await saveStoreToCloud(store.clients, store.requests, store.bookings, nextPromo)) {
+          showToast("تم نشر العرض لجميع الحرفاء ✅");
+        }
+      });
+
       document.getElementById("createClientBtn").addEventListener("click", async function () {
-        const nameVal = document.getElementById("newName").value;
-        const phoneVal = document.getElementById("newPhone").value;
-        const countToday = document.getElementById("countTodayCut").checked;
-
-        const created = await addClient(nameVal, phoneVal, countToday);
-        if (!created) return;
-
+        const res = await addClient(
+          document.getElementById("newName").value,
+          document.getElementById("newPhone").value,
+          document.getElementById("newPassword").value,
+          document.getElementById("countTodayCut").checked
+        );
+        if (!res) return;
         document.getElementById("newName").value = "";
         document.getElementById("newPhone").value = "";
-        if (created.existing) {
-          showToast("الرقم هذا مسجّل مسبقاً باسم " + created.existing.name + " ✅");
-        } else {
-          showToast("تمت إضافة الحريف ✅");
-        }
+        document.getElementById("newPassword").value = "";
+        showToast(res.existing ? "الرقم مسجّل مسبقاً ✅" : "تمت إضافة الحريف ✅");
         renderAdminLists();
         document.querySelector('.tab-btn[data-tab="clients"]').click();
       });
 
+      document.getElementById("seedSampleBtn").addEventListener("click", async function () {
+        const res = await addClient("عزيز عميش", "50810090", "1234", true);
+        if (res) { showToast("جاهز ✅"); renderAdminLists(); }
+      });
+
       document.getElementById("searchInput").addEventListener("input", renderAdminLists);
 
-      // Refresh today's 1-hour lead filter every 30s
-      setInterval(function () {
-        if (currentClientObj && adminSection.classList.contains("hidden") && selectedClientDayOffset === 0) {
-          renderClientBookingSection(currentClientObj);
-        }
-      }, 30000);
-
-      window.addEventListener("focus", async function () {
-        await loadStoreFromCloud(true);
-        updateRequestBadge();
-        if (currentClientObj && adminSection.classList.contains("hidden")) {
-          renderClientBookingSection(currentClientObj);
-        } else if (!adminSection.classList.contains("hidden")) {
-          renderAdminLists();
-        }
-      });
-
-      document.addEventListener("visibilitychange", async function () {
-        if (document.visibilityState === "visible") {
-          await loadStoreFromCloud(true);
-          updateRequestBadge();
-          if (currentClientObj && adminSection.classList.contains("hidden")) {
-            renderClientBookingSection(currentClientObj);
-          } else if (!adminSection.classList.contains("hidden")) {
-            renderAdminLists();
-          }
-        }
-      });
+      // Console helper for testing 35 legacy clients without passwords
+      window.seedLegacyClientsTest = async function () {
+        const store = await loadStoreFromCloud(true);
+        const legacy = Array.from({ length: 35 }, function (_, i) {
+          return {
+            id: "legacy_" + (i + 1),
+            name: "حريف " + (i + 1),
+            phone: "500000" + String(i + 1).padStart(2, "0"),
+            password: "",
+            stamps: (i % 7) + 1,
+            totalVisits: (i % 7) + 1,
+            freeGiven: 0,
+            lastVisit: new Date().toISOString(),
+            visitsHistory: [new Date().toISOString()],
+            createdAt: new Date().toISOString()
+          };
+        });
+        await saveStoreToCloud(legacy, store.requests, store.bookings, store.promo);
+        console.log("35 legacy clients seeded. Test URL: ?id=legacy_1");
+      };
 
       if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function (err) {
-            console.error("SW registration failed:", err);
-          });
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
         });
       }
 
       (async function initApp() {
+        mountInstallGuides();
         await loadStoreFromCloud(true);
-        updateRequestBadge();
         if (isAdminPageActive()) {
           await openStandaloneAdminPage();
-        } else {
-          await renderClientView(getClientIdFromUrl());
-          if (hasAdminParamInUrl()) {
-            openPinPrompt();
+          return;
+        }
+        const legacyId = getLegacyIdFromUrl();
+        if (legacyId) {
+          const client = clientsCache.find(function (c) { return c.id === legacyId; });
+          if (client) {
+            if (!client.password) {
+              pendingMigrationClientId = client.id;
+              document.getElementById("migrationClientLabel").textContent = "الحريف: " + client.name + " (" + client.phone + ")";
+              document.getElementById("migrationModal").classList.remove("hidden");
+              return;
+            }
+            cleanUrlQuery();
+            renderClientObject(client);
+            return;
           }
         }
+        const savedId = window.localStorage.getItem(CLIENT_SESSION_KEY);
+        if (savedId) {
+          const client = clientsCache.find(function (c) { return c.id === savedId; });
+          if (client) { renderClientObject(client); return; }
+        }
+        if (hasAdminParamInUrl()) openPinPrompt();
       })();
     })();
   </script>
